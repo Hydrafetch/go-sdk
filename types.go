@@ -127,6 +127,7 @@ type RateResultInput struct {
 // SearchJobsOptions narrows a jobs search. Each 10 jobs returned cost 1 credit.
 type SearchJobsOptions struct {
 	Location            string `json:"location,omitempty"`
+	Country             string `json:"country,omitempty"`
 	RemoteOnly          bool   `json:"remoteOnly,omitempty"`
 	PostedWithinDays    int    `json:"postedWithinDays,omitempty"`
 	Limit               int    `json:"limit,omitempty"`
@@ -176,11 +177,17 @@ type Webhook = WebhookDto
 
 type JobPage = CrawlPageResultDto
 
-type Job = CrawlStatusResponseDto
+type Job = CrawlStatusPageDto
+
+// StatusPage picks which pages a status call returns: Limit 0 reads only the progress.
+type StatusPage struct {
+	Offset *int
+	Limit  *int
+}
 
 type BatchAccepted = BatchAcceptedDto
 
-func (j *CrawlStatusResponseDto) Done() bool {
+func (j *CrawlStatusPageDto) Done() bool {
 	switch string(j.Status) {
 	case "completed", "failed", "cancelled":
 		return true

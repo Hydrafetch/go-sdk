@@ -337,7 +337,7 @@ hf, err := hydrafetch.New("hf_...",
 | `Batch(ctx, urls, *BatchOptions, *WaitOptions)` | `*Job` | 1 per page |
 | `StartCrawl`, `StartBatch` | `string` | 1 per page |
 | `SubmitBatch(ctx, urls, opts)` | `*BatchAccepted` (`BatchID`, `Status`, `InvalidUrls`) | 1 per page |
-| `CrawlStatus(ctx, id)`, `BatchStatus(ctx, id)` | `*Job` | free |
+| `CrawlStatus(ctx, id)`, `BatchStatus(ctx, id)`; `CrawlStatusPage(ctx, id, page)`, `BatchStatusPage(ctx, id, page)` to choose `Offset` and `Limit` | `*Job`, up to 500 pages; follow `NextOffset`, or `Limit` 0 for progress only | free |
 | `CancelCrawl(ctx, id)`, `CancelBatch(ctx, id)` | `*Job` | free, pages not yet read are not charged |
 | `CreateMonitor(ctx, input)`, `UpdateMonitor(ctx, id, changes)` | `*Monitor` | free; checks are charged as they run |
 | `ListMonitors(ctx, page)`, `GetMonitor(ctx, id)` | `[]Monitor`, `*Monitor` | free |

@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 	"time"
@@ -345,18 +346,29 @@ func TestPerPageOptionsNestUnderScrapeOptions(t *testing.T) {
 	}
 }
 
-func TestPollsUntilTerminal(t *testing.T) {
+func TestPollsProgressOnlyThenCollectsEveryPage(t *testing.T) {
 	statuses := []string{"pending", "running", "completed"}
 	i := 0
+	var reads []url.Values
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		if r.Method == http.MethodPost {
 			writeJSON(w, 201, `{"batchId":"b_1"}`)
 			return
 		}
-		s := statuses[min(i, len(statuses)-1)]
-		i++
-		writeJSON(w, 200, `{"success":true,"data":{"id":"b_1","status":"`+s+`"}}`)
+		q := r.URL.Query()
+		reads = append(reads, q)
+		if q.Get("limit") == "0" {
+			s := statuses[min(i, len(statuses)-1)]
+			i++
+			writeJSON(w, 200, `{"success":true,"data":{"id":"b_1","status":"`+s+`","pages":[]}}`)
+			return
+		}
+		if q.Get("offset") == "2" {
+			writeJSON(w, 200, `{"success":true,"data":{"id":"b_1","status":"completed","pages":[{"url":"https://c.example"}],"nextOffset":null}}`)
+			return
+		}
+		writeJSON(w, 200, `{"success":true,"data":{"id":"b_1","status":"completed","pages":[{"url":"https://a.example"},{"url":"https://b.example"}],"nextOffset":2}}`)
 	}))
 	defer srv.Close()
 
@@ -369,8 +381,18 @@ func TestPollsUntilTerminal(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Batch: %v", err)
 	}
-	if job.Status != "completed" || len(seen) != 3 {
-		t.Errorf("status=%q seen=%v", job.Status, seen)
+	var urls []string
+	for _, p := range job.Pages {
+		urls = append(urls, p.URL)
+	}
+	if strings.Join(urls, ",") != "https://a.example,https://b.example,https://c.example" {
+		t.Errorf("pages = %v", urls)
+	}
+	if job.NextOffset != nil || len(seen) != 3 {
+		t.Errorf("nextOffset=%v seen=%v", job.NextOffset, seen)
+	}
+	if reads[0].Get("limit") != "0" || reads[3].Get("offset") != "0" || reads[4].Get("offset") != "2" {
+		t.Errorf("reads = %v", reads)
 	}
 }
 

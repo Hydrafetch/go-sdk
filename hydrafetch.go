@@ -584,11 +584,19 @@ func (c *Client) startJob(ctx context.Context, path string, body map[string]any,
 }
 
 func (c *Client) CrawlStatus(ctx context.Context, id string) (*Job, error) {
-	return c.jobStatus(ctx, "/v1/web/crawl/"+url.PathEscape(id))
+	return c.CrawlStatusPage(ctx, id, StatusPage{})
+}
+
+func (c *Client) CrawlStatusPage(ctx context.Context, id string, page StatusPage) (*Job, error) {
+	return c.jobStatus(ctx, "/v1/web/crawl/"+url.PathEscape(id), page)
 }
 
 func (c *Client) BatchStatus(ctx context.Context, id string) (*Job, error) {
-	return c.jobStatus(ctx, "/v1/web/batch/"+url.PathEscape(id))
+	return c.BatchStatusPage(ctx, id, StatusPage{})
+}
+
+func (c *Client) BatchStatusPage(ctx context.Context, id string, page StatusPage) (*Job, error) {
+	return c.jobStatus(ctx, "/v1/web/batch/"+url.PathEscape(id), page)
 }
 
 func (c *Client) CancelCrawl(ctx context.Context, id string) (*Job, error) {
@@ -681,8 +689,19 @@ func (c *Client) GetMonitorCheck(ctx context.Context, id, checkID string) (*Moni
 	return &out, nil
 }
 
-func (c *Client) jobStatus(ctx context.Context, path string) (*Job, error) {
-	return c.jobCall(ctx, http.MethodGet, path)
+func (c *Client) jobStatus(ctx context.Context, path string, page StatusPage) (*Job, error) {
+	query := url.Values{}
+	if page.Offset != nil {
+		query.Set("offset", strconv.Itoa(*page.Offset))
+	}
+	if page.Limit != nil {
+		query.Set("limit", strconv.Itoa(*page.Limit))
+	}
+	var out Job
+	if err := c.do(ctx, http.MethodGet, path, nil, query, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 func (c *Client) jobCall(ctx context.Context, method, path string) (*Job, error) {
@@ -704,7 +723,9 @@ func (c *Client) Crawl(ctx context.Context, rawURL string, opts *CrawlOptions, w
 	if err != nil {
 		return nil, err
 	}
-	return c.wait(ctx, func(ctx context.Context) (*Job, error) { return c.CrawlStatus(ctx, id) }, wait)
+	return c.wait(ctx, func(ctx context.Context, page StatusPage) (*Job, error) {
+		return c.CrawlStatusPage(ctx, id, page)
+	}, wait)
 }
 
 func (c *Client) Batch(ctx context.Context, urls []string, opts *BatchOptions, wait *WaitOptions) (*Job, error) {
@@ -712,10 +733,12 @@ func (c *Client) Batch(ctx context.Context, urls []string, opts *BatchOptions, w
 	if err != nil {
 		return nil, err
 	}
-	return c.wait(ctx, func(ctx context.Context) (*Job, error) { return c.BatchStatus(ctx, id) }, wait)
+	return c.wait(ctx, func(ctx context.Context, page StatusPage) (*Job, error) {
+		return c.BatchStatusPage(ctx, id, page)
+	}, wait)
 }
 
-func (c *Client) wait(ctx context.Context, poll func(context.Context) (*Job, error), wait *WaitOptions) (*Job, error) {
+func (c *Client) wait(ctx context.Context, status func(context.Context, StatusPage) (*Job, error), wait *WaitOptions) (*Job, error) {
 	interval := 2 * time.Second
 	timeout := 5 * time.Minute
 	var onProgress func(*Job)
@@ -730,8 +753,9 @@ func (c *Client) wait(ctx context.Context, poll func(context.Context) (*Job, err
 	}
 
 	deadline := time.Now().Add(timeout)
+	progressOnly := 0
 	for {
-		job, err := poll(ctx)
+		job, err := status(ctx, StatusPage{Limit: &progressOnly})
 		if err != nil {
 			return nil, err
 		}
@@ -739,7 +763,7 @@ func (c *Client) wait(ctx context.Context, poll func(context.Context) (*Job, err
 			onProgress(job)
 		}
 		if job.Done() {
-			return job, nil
+			return everyPage(ctx, status)
 		}
 		if time.Now().Add(interval).After(deadline) {
 			return nil, &Error{
@@ -753,5 +777,25 @@ func (c *Client) wait(ctx context.Context, poll func(context.Context) (*Job, err
 			return nil, &Error{Code: "TIMEOUT", Status: 408, Message: ctx.Err().Error()}
 		case <-time.After(interval):
 		}
+	}
+}
+
+func everyPage(ctx context.Context, status func(context.Context, StatusPage) (*Job, error)) (*Job, error) {
+	var pages []CrawlPageResultDto
+	offset := 0
+	for {
+		at := offset
+		job, err := status(ctx, StatusPage{Offset: &at})
+		if err != nil {
+			return nil, err
+		}
+		pages = append(pages, job.Pages...)
+		if job.NextOffset == nil || *job.NextOffset <= offset {
+			job.Pages = pages
+			job.Offset = 0
+			job.NextOffset = nil
+			return job, nil
+		}
+		offset = *job.NextOffset
 	}
 }

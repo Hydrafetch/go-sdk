@@ -264,14 +264,14 @@ func (e CrawlRequestDtoSitemap) Valid() bool {
 	}
 }
 
-// Defines values for CrawlStatusResponseDtoKind.
+// Defines values for CrawlStatusPageDtoKind.
 const (
-	Batch CrawlStatusResponseDtoKind = "batch"
-	Crawl CrawlStatusResponseDtoKind = "crawl"
+	Batch CrawlStatusPageDtoKind = "batch"
+	Crawl CrawlStatusPageDtoKind = "crawl"
 )
 
-// Valid indicates whether the value is a known member of the CrawlStatusResponseDtoKind enum.
-func (e CrawlStatusResponseDtoKind) Valid() bool {
+// Valid indicates whether the value is a known member of the CrawlStatusPageDtoKind enum.
+func (e CrawlStatusPageDtoKind) Valid() bool {
 	switch e {
 	case Batch:
 		return true
@@ -282,24 +282,24 @@ func (e CrawlStatusResponseDtoKind) Valid() bool {
 	}
 }
 
-// Defines values for CrawlStatusResponseDtoStatus.
+// Defines values for CrawlStatusPageDtoStatus.
 const (
-	CrawlStatusResponseDtoStatusCancelled CrawlStatusResponseDtoStatus = "cancelled"
-	CrawlStatusResponseDtoStatusCompleted CrawlStatusResponseDtoStatus = "completed"
-	CrawlStatusResponseDtoStatusFailed    CrawlStatusResponseDtoStatus = "failed"
-	CrawlStatusResponseDtoStatusRunning   CrawlStatusResponseDtoStatus = "running"
+	CrawlStatusPageDtoStatusCancelled CrawlStatusPageDtoStatus = "cancelled"
+	CrawlStatusPageDtoStatusCompleted CrawlStatusPageDtoStatus = "completed"
+	CrawlStatusPageDtoStatusFailed    CrawlStatusPageDtoStatus = "failed"
+	CrawlStatusPageDtoStatusRunning   CrawlStatusPageDtoStatus = "running"
 )
 
-// Valid indicates whether the value is a known member of the CrawlStatusResponseDtoStatus enum.
-func (e CrawlStatusResponseDtoStatus) Valid() bool {
+// Valid indicates whether the value is a known member of the CrawlStatusPageDtoStatus enum.
+func (e CrawlStatusPageDtoStatus) Valid() bool {
 	switch e {
-	case CrawlStatusResponseDtoStatusCancelled:
+	case CrawlStatusPageDtoStatusCancelled:
 		return true
-	case CrawlStatusResponseDtoStatusCompleted:
+	case CrawlStatusPageDtoStatusCompleted:
 		return true
-	case CrawlStatusResponseDtoStatusFailed:
+	case CrawlStatusPageDtoStatusFailed:
 		return true
-	case CrawlStatusResponseDtoStatusRunning:
+	case CrawlStatusPageDtoStatusRunning:
 		return true
 	default:
 		return false
@@ -1844,11 +1844,11 @@ type CrawlRequestDtoSitemap string
 
 // CrawlStatusEnvelopeDto defines model for CrawlStatusEnvelopeDto.
 type CrawlStatusEnvelopeDto struct {
-	Data CrawlStatusResponseDto `json:"data"`
+	Data CrawlStatusPageDto `json:"data"`
 }
 
-// CrawlStatusResponseDto defines model for CrawlStatusResponseDto.
-type CrawlStatusResponseDto struct {
+// CrawlStatusPageDto defines model for CrawlStatusPageDto.
+type CrawlStatusPageDto struct {
 	// Completed Pages scraped so far.
 	//
 	// Example: 42
@@ -1872,7 +1872,17 @@ type CrawlStatusResponseDto struct {
 	// Kind Which kind of job this is.
 	//
 	// Example: crawl
-	Kind CrawlStatusResponseDtoKind `json:"kind"`
+	Kind CrawlStatusPageDtoKind `json:"kind"`
+
+	// NextOffset Pass this as offset to read the next pages; null once every page has been returned.
+	//
+	// Example: 500
+	NextOffset *int `json:"nextOffset"`
+
+	// Offset Position of the first page in this response.
+	//
+	// Example: 0
+	Offset int `json:"offset"`
 
 	// Pages Per-page status and results.
 	Pages []CrawlPageResultDto `json:"pages"`
@@ -1885,7 +1895,7 @@ type CrawlStatusResponseDto struct {
 	// Status Overall job state.
 	//
 	// Example: running
-	Status CrawlStatusResponseDtoStatus `json:"status"`
+	Status CrawlStatusPageDtoStatus `json:"status"`
 
 	// Total Total pages in this job.
 	//
@@ -1893,15 +1903,15 @@ type CrawlStatusResponseDto struct {
 	Total int `json:"total"`
 }
 
-// CrawlStatusResponseDtoKind Which kind of job this is.
+// CrawlStatusPageDtoKind Which kind of job this is.
 //
 // Example: crawl
-type CrawlStatusResponseDtoKind string
+type CrawlStatusPageDtoKind string
 
-// CrawlStatusResponseDtoStatus Overall job state.
+// CrawlStatusPageDtoStatus Overall job state.
 //
 // Example: running
-type CrawlStatusResponseDtoStatus string
+type CrawlStatusPageDtoStatus string
 
 // ExtractItemResultDto defines model for ExtractItemResultDto.
 type ExtractItemResultDto struct {
@@ -2109,6 +2119,11 @@ type JobsIndexJobDto struct {
 	// Company Example: Acme
 	Company *string `json:"company"`
 
+	// Country The country of the job location, as a two-letter ISO 3166 code.
+	//
+	// Example: DE
+	Country *string `json:"country"`
+
 	// Department Example: Engineering
 	Department *string `json:"department"`
 
@@ -2134,6 +2149,11 @@ type JobsIndexJobDto struct {
 
 	// PostedAt Example: 2026-11-01T00:00:00.000Z
 	PostedAt *string `json:"postedAt"`
+
+	// Region The state or province code, for jobs in the United States, Canada and Australia.
+	//
+	// Example: CA
+	Region *string `json:"region"`
 
 	// Remote Example: false
 	Remote *bool `json:"remote"`
@@ -2162,12 +2182,17 @@ type JobsIndexPayDto struct {
 
 // JobsIndexSearchRequestDto defines model for JobsIndexSearchRequestDto.
 type JobsIndexSearchRequestDto struct {
+	// Country Only jobs in this country, as a two-letter ISO 3166 code.
+	//
+	// Example: DE
+	Country *string `json:"country,omitempty"`
+
 	// IncludeDescriptions Include each job description when we have it.
 	//
 	// Example: false
 	IncludeDescriptions *bool `json:"includeDescriptions,omitempty"`
 
-	// Limit How many jobs to return, newest first. Defaults to 10.
+	// Limit How many jobs to return, best matches first. Defaults to 10.
 	//
 	// Example: 10
 	Limit *int `json:"limit,omitempty"`
@@ -2182,7 +2207,7 @@ type JobsIndexSearchRequestDto struct {
 	// Example: 7
 	PostedWithinDays *int `json:"postedWithinDays,omitempty"`
 
-	// Query Words to find in the job title. Every word must appear.
+	// Query Words to find in the job title, description or skills. Every word must appear.
 	//
 	// Example: data engineer
 	Query string `json:"query"`
@@ -4216,6 +4241,15 @@ type CrawlStartBatchParams struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
+// CrawlBatchStatusParams defines parameters for CrawlBatchStatus.
+type CrawlBatchStatusParams struct {
+	// Offset Position of the first page to return. Defaults to 0.
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Limit How many pages to return, 0 to 500. Defaults to 500; 0 returns only the progress.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // BrandGetParams defines parameters for BrandGet.
 type BrandGetParams struct {
 	// Domain Domain to resolve. A URL works too.
@@ -4257,6 +4291,15 @@ type BrandSearchParams struct {
 type CrawlStartCrawlParams struct {
 	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CrawlStatusParams defines parameters for CrawlStatus.
+type CrawlStatusParams struct {
+	// Offset Position of the first page to return. Defaults to 0.
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Limit How many pages to return, 0 to 500. Defaults to 500; 0 returns only the progress.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // ExtractRunParams defines parameters for ExtractRun.
