@@ -186,6 +186,81 @@ func (e CallJobStateDtoStatus) Valid() bool {
 	}
 }
 
+// Defines values for CompanyFieldSourceDtoSource.
+const (
+	CompanyWebsite CompanyFieldSourceDtoSource = "company_website"
+	EarlierRecord  CompanyFieldSourceDtoSource = "earlier_record"
+	Estimate       CompanyFieldSourceDtoSource = "estimate"
+	OpenData       CompanyFieldSourceDtoSource = "open_data"
+	PublicFiling   CompanyFieldSourceDtoSource = "public_filing"
+	PublicProfile  CompanyFieldSourceDtoSource = "public_profile"
+	Reviewed       CompanyFieldSourceDtoSource = "reviewed"
+	WebMentions    CompanyFieldSourceDtoSource = "web_mentions"
+)
+
+// Valid indicates whether the value is a known member of the CompanyFieldSourceDtoSource enum.
+func (e CompanyFieldSourceDtoSource) Valid() bool {
+	switch e {
+	case CompanyWebsite:
+		return true
+	case EarlierRecord:
+		return true
+	case Estimate:
+		return true
+	case OpenData:
+		return true
+	case PublicFiling:
+		return true
+	case PublicProfile:
+		return true
+	case Reviewed:
+		return true
+	case WebMentions:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CompanySearchRequestDtoEmployeeCountBuckets.
+const (
+	N10001     CompanySearchRequestDtoEmployeeCountBuckets = "10001+"
+	N10015000  CompanySearchRequestDtoEmployeeCountBuckets = "1001-5000"
+	N110       CompanySearchRequestDtoEmployeeCountBuckets = "1-10"
+	N1150      CompanySearchRequestDtoEmployeeCountBuckets = "11-50"
+	N201500    CompanySearchRequestDtoEmployeeCountBuckets = "201-500"
+	N500110000 CompanySearchRequestDtoEmployeeCountBuckets = "5001-10000"
+	N5011000   CompanySearchRequestDtoEmployeeCountBuckets = "501-1000"
+	N51200     CompanySearchRequestDtoEmployeeCountBuckets = "51-200"
+	Unknown    CompanySearchRequestDtoEmployeeCountBuckets = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the CompanySearchRequestDtoEmployeeCountBuckets enum.
+func (e CompanySearchRequestDtoEmployeeCountBuckets) Valid() bool {
+	switch e {
+	case N10001:
+		return true
+	case N10015000:
+		return true
+	case N110:
+		return true
+	case N1150:
+		return true
+	case N201500:
+		return true
+	case N500110000:
+		return true
+	case N5011000:
+		return true
+	case N51200:
+		return true
+	case Unknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CrawlAcceptedDtoStatus.
 const (
 	CrawlAcceptedDtoStatusQueued CrawlAcceptedDtoStatus = "queued"
@@ -1706,6 +1781,257 @@ type CallJobStateDto struct {
 // CallJobStateDtoStatus defines model for CallJobStateDto.Status.
 type CallJobStateDtoStatus string
 
+// CompanyCandidateDto defines model for CompanyCandidateDto.
+type CompanyCandidateDto struct {
+	Company CompanyDto `json:"company"`
+
+	// MatchedOn What matched: domain, linkedin, name, alias, partial_name, country.
+	//
+	// Example: ["name","country"]
+	MatchedOn []string `json:"matchedOn"`
+
+	// Score How sure we are, 0 to 1.
+	//
+	// Example: 0.9
+	Score float32 `json:"score"`
+}
+
+// CompanyDataDto defines model for CompanyDataDto.
+type CompanyDataDto struct {
+	Company CompanyDto `json:"company"`
+
+	// Enriching True when we had never seen the company: we read its site for this answer and are still gathering the rest. Ask again later for a fuller record.
+	//
+	// Example: false
+	Enriching bool `json:"enriching"`
+}
+
+// CompanyDto defines model for CompanyDto.
+type CompanyDto struct {
+	// Aliases Other names they go by.
+	//
+	// Example: ["Stripe Payments"]
+	Aliases []string `json:"aliases"`
+
+	// BusinessModel Example: b2b
+	BusinessModel *string `json:"businessModel"`
+	Description   *string `json:"description"`
+
+	// Domain The main domain.
+	//
+	// Example: stripe.com
+	Domain string `json:"domain"`
+
+	// Domains Every domain we know is theirs, main domain first.
+	//
+	// Example: ["stripe.com","stripe.dev"]
+	Domains []string `json:"domains"`
+
+	// EmployeeCountBucket Example: 5001-10000
+	EmployeeCountBucket *string `json:"employeeCountBucket"`
+
+	// FoundedYear Example: 2010
+	FoundedYear  *float32               `json:"foundedYear"`
+	Headquarters CompanyHeadquartersDto `json:"headquarters"`
+
+	// ID Stable id for this company.
+	//
+	// Example: 019a4f3c-7d2e-7b10-9c41-5e2a8f0d1b6a
+	ID string `json:"id"`
+
+	// IndustryGroup The LinkedIn industry label.
+	//
+	// Example: Financial Services
+	IndustryGroup *string `json:"industryGroup"`
+
+	// IndustrySubTags Example: ["payments"]
+	IndustrySubTags []string `json:"industrySubTags"`
+
+	// IsListed Example: false
+	IsListed *bool `json:"isListed"`
+
+	// LegalName Example: Stripe, Inc.
+	LegalName *string `json:"legalName"`
+
+	// LinkedinURL Example: https://www.linkedin.com/company/stripe/
+	LinkedinURL *string        `json:"linkedinUrl"`
+	Naics       *BrandNaicsDto `json:"naics"`
+
+	// Name Example: Stripe
+	Name *string `json:"name"`
+
+	// OperatingStatus Example: active
+	OperatingStatus *string          `json:"operatingStatus"`
+	Socials         []BrandSocialDto `json:"socials"`
+
+	// Sources Where each field came from and when it was last seen there, keyed by field name.
+	Sources       map[string]CompanyFieldSourceDto `json:"sources"`
+	StockExchange *string                          `json:"stockExchange"`
+	StockTicker   *string                          `json:"stockTicker"`
+	Tagline       *string                          `json:"tagline"`
+
+	// UpdatedAt When this record last changed.
+	//
+	// Example: 2026-12-01T10:14:03.000Z
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// CompanyFieldSourceDto defines model for CompanyFieldSourceDto.
+type CompanyFieldSourceDto struct {
+	// SeenAt When the value was last seen at that source.
+	//
+	// Example: 2026-11-28T09:41:00.000Z
+	SeenAt string `json:"seenAt"`
+
+	// Source `company_website` the company says it on its own site. `public_profile` a public company profile. `public_filing` a public registry filing. `open_data` an open knowledge base. `web_mentions` independent pages that agree on it. `estimate` we worked it out rather than read it. `reviewed` a person checked it. `earlier_record` a record we held before this one.
+	//
+	// Example: company_website
+	Source CompanyFieldSourceDtoSource `json:"source"`
+}
+
+// CompanyFieldSourceDtoSource `company_website` the company says it on its own site. `public_profile` a public company profile. `public_filing` a public registry filing. `open_data` an open knowledge base. `web_mentions` independent pages that agree on it. `estimate` we worked it out rather than read it. `reviewed` a person checked it. `earlier_record` a record we held before this one.
+//
+// Example: company_website
+type CompanyFieldSourceDtoSource string
+
+// CompanyHeadquartersDto defines model for CompanyHeadquartersDto.
+type CompanyHeadquartersDto struct {
+	// City Example: San Francisco
+	City *string `json:"city"`
+
+	// Country Two-letter ISO 3166 code.
+	//
+	// Example: US
+	Country *string `json:"country"`
+
+	// Region Example: California
+	Region *string `json:"region"`
+}
+
+// CompanyResolveDataDto defines model for CompanyResolveDataDto.
+type CompanyResolveDataDto struct {
+	// Candidates Best first. Empty when nothing matched.
+	Candidates []CompanyCandidateDto `json:"candidates"`
+}
+
+// CompanyResolveRequestDto defines model for CompanyResolveRequestDto.
+type CompanyResolveRequestDto struct {
+	// Country The headquarters country you expect, as a two-letter ISO 3166 code.
+	//
+	// Example: US
+	Country *string `json:"country,omitempty"`
+
+	// Domain A domain you believe is theirs. A match ranks first.
+	//
+	// Example: stripe.com
+	Domain *string `json:"domain,omitempty"`
+
+	// Linkedin A LinkedIn page you believe is theirs. A match ranks first.
+	//
+	// Example: https://www.linkedin.com/company/stripe/
+	Linkedin *string `json:"linkedin,omitempty"`
+
+	// Name The company name as you have it.
+	//
+	// Example: Stripe
+	Name string `json:"name"`
+}
+
+// CompanyResolveResponseDto defines model for CompanyResolveResponseDto.
+type CompanyResolveResponseDto struct {
+	Data CompanyResolveDataDto `json:"data"`
+}
+
+// CompanyResponseDto defines model for CompanyResponseDto.
+type CompanyResponseDto struct {
+	// Data Null when we could not find the company. A miss is free.
+	Data *CompanyDataDto `json:"data"`
+}
+
+// CompanySearchDataDto defines model for CompanySearchDataDto.
+type CompanySearchDataDto struct {
+	// NextCursor Pass this as cursor for the next page. Null on the last page.
+	NextCursor *string      `json:"nextCursor"`
+	Results    []CompanyDto `json:"results"`
+
+	// Total Matches across all pages, when asked for.
+	//
+	// Example: 1840
+	Total *float32 `json:"total,omitempty"`
+
+	// TotalIsLowerBound True when there are at least this many matches but we stopped counting.
+	//
+	// Example: false
+	TotalIsLowerBound *bool `json:"totalIsLowerBound,omitempty"`
+}
+
+// CompanySearchRequestDto defines model for CompanySearchRequestDto.
+type CompanySearchRequestDto struct {
+	// Countries Headquarters countries as two-letter ISO 3166 codes (any of them). `unknown` matches companies with no country on file.
+	//
+	// Example: ["US","GB"]
+	Countries *[]string `json:"countries,omitempty"`
+
+	// Cursor The nextCursor from the previous page. Send the same filters with it.
+	Cursor *string `json:"cursor,omitempty"`
+
+	// Domain Only the company at this domain, matching its main domain or any domain it has used.
+	//
+	// Example: acme.ai
+	Domain *string `json:"domain,omitempty"`
+
+	// EmployeeCountBuckets Employee count buckets (any of them). `unknown` matches companies with no headcount on file.
+	//
+	// Example: ["11-50","51-200"]
+	EmployeeCountBuckets *[]CompanySearchRequestDtoEmployeeCountBuckets `json:"employeeCountBuckets,omitempty"`
+
+	// FoundedYearMax Founded in or before this year.
+	//
+	// Example: 2024
+	FoundedYearMax *int `json:"foundedYearMax,omitempty"`
+
+	// FoundedYearMin Founded in or after this year.
+	//
+	// Example: 2015
+	FoundedYearMin *int `json:"foundedYearMin,omitempty"`
+
+	// IncludeTotal Also return the number of companies that match across all pages. Free. Above 10,000 it is reported as 10,000 with totalIsLowerBound set.
+	//
+	// Example: true
+	IncludeTotal *bool `json:"includeTotal,omitempty"`
+
+	// IndustryGroups Industry groups (any of them), as the LinkedIn industry labels, matched without regard to case. `unknown` matches companies with no industry on file.
+	//
+	// Example: ["Software Development","Financial Services"]
+	IndustryGroups *[]string `json:"industryGroups,omitempty"`
+
+	// Limit Companies per page. Each company returned costs 1 credit.
+	Limit *int `json:"limit,omitempty"`
+
+	// NaicsCode A NAICS 2022 code. Matches the code and everything beneath it, so `51` also returns 5132. The sector ranges `31-33`, `44-45` and `48-49` work too. `unknown` matches companies with no code.
+	//
+	// Example: 5132
+	NaicsCode *string `json:"naicsCode,omitempty"`
+
+	// Query Words to find in the company name, other names, domain or description.
+	//
+	// Example: sales automation
+	Query *string `json:"query,omitempty"`
+
+	// Since Only companies whose record changed on or after this date. With no query, results come oldest change first, which is the order to page the whole index in.
+	//
+	// Example: 2026-11-01
+	Since *string `json:"since,omitempty"`
+}
+
+// CompanySearchRequestDtoEmployeeCountBuckets defines model for CompanySearchRequestDto.EmployeeCountBuckets.
+type CompanySearchRequestDtoEmployeeCountBuckets string
+
+// CompanySearchResponseDto defines model for CompanySearchResponseDto.
+type CompanySearchResponseDto struct {
+	Data CompanySearchDataDto `json:"data"`
+}
+
 // CrawlAcceptedDto defines model for CrawlAcceptedDto.
 type CrawlAcceptedDto struct {
 	// CrawlID Poll this crawl id for progress and results.
@@ -2090,7 +2416,7 @@ type JobsIndexCompanyChangesDto struct {
 
 // JobsIndexCountsDto defines model for JobsIndexCountsDto.
 type JobsIndexCountsDto struct {
-	// Closed Closed since the date.
+	// Closed Closed since the date. A company moving its jobs to another board does not count as closing them.
 	//
 	// Example: 3
 	Closed int `json:"closed"`
@@ -2100,7 +2426,7 @@ type JobsIndexCountsDto struct {
 	// Example: 42
 	Open int `json:"open"`
 
-	// Opened Opened since the date.
+	// Opened Opened since the date: posted on or after it, or new on a later read of a board we had already read in full. A job already listed the first time we read a company counts only when its posting date is on or after the date.
 	//
 	// Example: 6
 	Opened int `json:"opened"`
@@ -2202,7 +2528,7 @@ type JobsIndexSearchRequestDto struct {
 	// Example: Berlin
 	Location *string `json:"location,omitempty"`
 
-	// PostedWithinDays Only jobs posted in the last N days.
+	// PostedWithinDays Only jobs posted in the last N days. A job the board gives no date for counts from when it appeared on a board we were already reading, and is left out when it was already listed the first time we read the company.
 	//
 	// Example: 7
 	PostedWithinDays *int `json:"postedWithinDays,omitempty"`
@@ -4287,6 +4613,27 @@ type BrandSearchParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// CompaniesEnrichParams defines parameters for CompaniesEnrich.
+type CompaniesEnrichParams struct {
+	// Domain The company domain. A full URL works too. Give this or linkedin.
+	Domain *string `form:"domain,omitempty" json:"domain,omitempty"`
+
+	// Linkedin The company LinkedIn page. Give this or domain.
+	Linkedin *string `form:"linkedin,omitempty" json:"linkedin,omitempty"`
+}
+
+// CompaniesResolveParams defines parameters for CompaniesResolve.
+type CompaniesResolveParams struct {
+	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CompaniesSearchParams defines parameters for CompaniesSearch.
+type CompaniesSearchParams struct {
+	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // CrawlStartCrawlParams defines parameters for CrawlStartCrawl.
 type CrawlStartCrawlParams struct {
 	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
@@ -4431,6 +4778,12 @@ type CrawlStartBatchJSONRequestBody = BatchRequestDto
 
 // BrandBatchJSONRequestBody defines body for BrandBatch for application/json ContentType.
 type BrandBatchJSONRequestBody = BrandBatchDto
+
+// CompaniesResolveJSONRequestBody defines body for CompaniesResolve for application/json ContentType.
+type CompaniesResolveJSONRequestBody = CompanyResolveRequestDto
+
+// CompaniesSearchJSONRequestBody defines body for CompaniesSearch for application/json ContentType.
+type CompaniesSearchJSONRequestBody = CompanySearchRequestDto
 
 // CrawlStartCrawlJSONRequestBody defines body for CrawlStartCrawl for application/json ContentType.
 type CrawlStartCrawlJSONRequestBody = CrawlRequestDto
