@@ -58,6 +58,8 @@ func TestOptionsMatchTheAPI(t *testing.T) {
 		{"HiringChangesOptions", HiringChangesOptions{}, JobsIndexChangesRequestDto{}, []string{"domains", "since"}},
 		{"NewsOptions", NewsOptions{}, NewsRequestDto{}, []string{"query"}},
 		{"Location", Location{}, LocationDto{}, nil},
+		{"CompanySearchOptions", CompanySearchOptions{}, CompanySearchRequestDto{}, nil},
+		{"CompanyResolveHints", CompanyResolveHints{}, CompanyResolveRequestDto{}, []string{"name"}},
 	}
 	for _, c := range cases {
 		mine, api := jsonFields(c.options), jsonFields(c.request)

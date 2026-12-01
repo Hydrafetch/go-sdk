@@ -453,12 +453,55 @@ func (c *Client) Extract(ctx context.Context, urls []string, opts *ExtractOption
 	return &out, nil
 }
 
-func (c *Client) Brand(ctx context.Context, domain string) (*BrandResult, error) {
-	var out BrandResult
-	if err := c.do(ctx, http.MethodGet, "/v1/web/brand", nil, url.Values{"domain": {domain}}, &out); err != nil {
+// EnrichCompany returns one company by its domain, or nil when we cannot find it.
+func (c *Client) EnrichCompany(ctx context.Context, domain string) (*CompanyData, error) {
+	return c.enrichCompany(ctx, url.Values{"domain": {domain}})
+}
+
+// EnrichCompanyByLinkedin returns one company by its LinkedIn page, or nil when we cannot find it.
+func (c *Client) EnrichCompanyByLinkedin(ctx context.Context, linkedinURL string) (*CompanyData, error) {
+	return c.enrichCompany(ctx, url.Values{"linkedin": {linkedinURL}})
+}
+
+func (c *Client) enrichCompany(ctx context.Context, q url.Values) (*CompanyData, error) {
+	var out *CompanyData
+	if err := c.do(ctx, http.MethodGet, "/v1/web/companies/enrich", nil, q, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SearchCompanies returns one page of companies that match the filters.
+func (c *Client) SearchCompanies(ctx context.Context, opts *CompanySearchOptions) (*CompanySearchPage, error) {
+	if opts == nil {
+		opts = &CompanySearchOptions{}
+	}
+	var out CompanySearchPage
+	if err := c.do(ctx, http.MethodPost, "/v1/web/companies/search", opts, nil, &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
+}
+
+// ResolveCompany matches a company name to the companies it most likely is, best first.
+func (c *Client) ResolveCompany(ctx context.Context, name string, hints *CompanyResolveHints) ([]CompanyCandidate, error) {
+	body := struct {
+		Name string `json:"name"`
+		*CompanyResolveHints
+	}{Name: name, CompanyResolveHints: hints}
+	var out CompanyResolveDataDto
+	if err := c.do(ctx, http.MethodPost, "/v1/web/companies/resolve", body, nil, &out); err != nil {
+		return nil, err
+	}
+	return out.Candidates, nil
+}
+
+func (c *Client) Brand(ctx context.Context, domain string) (*BrandResult, error) {
+	var out *BrandResult
+	if err := c.do(ctx, http.MethodGet, "/v1/web/brand", nil, url.Values{"domain": {domain}}, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *Client) Logo(ctx context.Context, domain string, opts *LogoOptions) (*LogoResult, error) {
@@ -471,11 +514,11 @@ func (c *Client) Logo(ctx context.Context, domain string, opts *LogoOptions) (*L
 			q.Set("type", opts.Type)
 		}
 	}
-	var out LogoResult
+	var out *LogoResult
 	if err := c.do(ctx, http.MethodGet, "/v1/web/brand/logo", nil, q, &out); err != nil {
 		return nil, err
 	}
-	return &out, nil
+	return out, nil
 }
 
 func (c *Client) Styleguide(ctx context.Context, domainOrURL string, opts ...StyleguideOptions) (*StyleguideResult, error) {
@@ -491,11 +534,11 @@ func (c *Client) Styleguide(ctx context.Context, domainOrURL string, opts ...Sty
 			q.Set("maxAge", strconv.Itoa(*o.MaxAge))
 		}
 	}
-	var out StyleguideResult
+	var out *StyleguideResult
 	if err := c.do(ctx, http.MethodGet, "/v1/web/styleguide", nil, q, &out); err != nil {
 		return nil, err
 	}
-	return &out, nil
+	return out, nil
 }
 
 func (c *Client) Screenshot(ctx context.Context, rawURL string, opts *ScreenshotOptions) (*ScreenshotResult, error) {

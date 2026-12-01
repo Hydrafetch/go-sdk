@@ -201,6 +201,57 @@ fmt.Println(changes[0].Totals) // {Open:42 Opened:6 Closed:3}
 
 A search costs 1 credit per 10 jobs returned, and an empty one is free. Hiring changes cost 1 credit per company we have jobs for; companies we do not track yet come back empty and are free.
 
+## Companies
+
+Look up a company by its domain or LinkedIn page, find companies by industry, country, size and founding year, and match a company name to the companies it most likely is:
+
+```go
+found, err := hf.EnrichCompany(ctx, "stripe.com")
+if found != nil {
+	fmt.Println(found.Company.Name, found.Company.IndustryGroup, found.Company.Headquarters.Country)
+}
+
+found, err = hf.EnrichCompanyByLinkedin(ctx, "https://www.linkedin.com/company/stripe/")
+
+page, err := hf.SearchCompanies(ctx, &hydrafetch.CompanySearchOptions{
+	Query:                "payroll",
+	Countries:            []string{"DE", "AT"},
+	IndustryGroups:       []string{"Software Development"},
+	EmployeeCountBuckets: []string{"11-50", "51-200"},
+	FoundedYearMin:       2015,
+	IncludeTotal:         true,
+})
+for _, c := range page.Results {
+	fmt.Println(c.Domain, c.Name)
+}
+
+candidates, err := hf.ResolveCompany(ctx, "Stripe", &hydrafetch.CompanyResolveHints{Country: "US"})
+for _, c := range candidates {
+	fmt.Println(c.Company.Domain, c.Score, c.MatchedOn)
+}
+```
+
+`EnrichCompany` returns nil for a company we cannot find. `Enriching` is true when we had not read the company's site yet: the answer has what we could read now, and asking again later returns a fuller record. Each field in `Sources` says where it came from and when it was last seen there.
+
+Without a `Query`, search results come in the order their records last changed, and the cursor pages through all of them. To keep your own copy in sync, page through once, then send `Since` with the time you last started:
+
+```go
+opts := &hydrafetch.CompanySearchOptions{Since: "2026-11-01", Limit: 100}
+for {
+	page, err := hf.SearchCompanies(ctx, opts)
+	if err != nil {
+		return err
+	}
+	save(page.Results)
+	if page.NextCursor == nil {
+		break
+	}
+	opts.Cursor = *page.NextCursor
+}
+```
+
+Enrich costs 5 credits per company found, search 1 credit per company returned with the total free, and a match 1 credit when it returns a candidate. A company we cannot find, a search with no results and a name that matches nothing are free.
+
 ## Monitors
 
 Watch pages, a whole site or a search on a schedule and hear about what changed. Monitors are available on paid plans.
@@ -327,10 +378,13 @@ hf, err := hydrafetch.New("hf_...",
 | `News(ctx, query, *NewsOptions)` | `*NewsResult` | 1 + 1 per article read; free when empty |
 | `SearchJobs(ctx, query, *SearchJobsOptions)` | `[]OpenJob` | 1 per 10 jobs |
 | `HiringChanges(ctx, domains, since, *HiringChangesOptions)` | `[]CompanyHiringChanges` | 1 per company with jobs |
+| `EnrichCompany(ctx, domain)`, `EnrichCompanyByLinkedin(ctx, url)` | `*CompanyData`, nil when not found | 5 per company found |
+| `SearchCompanies(ctx, *CompanySearchOptions)` | `*CompanySearchPage` (`Results`, `NextCursor`, `Total`) | 1 per company returned |
+| `ResolveCompany(ctx, name, *CompanyResolveHints)` | `[]CompanyCandidate`, best first | 1 when it returns a candidate |
 | `Extract(ctx, urls, *ExtractOptions)` | `*ExtractResult` | 5 per URL |
-| `Brand(ctx, domain)` | `BrandResult` | 5 |
-| `Logo(ctx, domain, *LogoOptions)` | `BrandResult` | 1 |
-| `Styleguide(ctx, domainOrURL, opts...)` | `BrandResult` | 10 |
+| `Brand(ctx, domain)` | `*BrandResult`, nil when the domain cannot be resolved | 5 |
+| `Logo(ctx, domain, *LogoOptions)` | `*LogoResult`, or nil | 1 |
+| `Styleguide(ctx, domainOrURL, opts...)` | `*StyleguideResult`, or nil | 10 |
 | `Screenshot(ctx, url, *ScreenshotOptions)` | `*ScreenshotResult` | 5 |
 | `Images(ctx, url)` | `*ImagesResult` | 1 |
 | `Crawl(ctx, url, *CrawlOptions, *WaitOptions)` | `*Job` | 1 per page |

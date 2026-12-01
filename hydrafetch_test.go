@@ -748,3 +748,86 @@ func TestMonitorRoutes(t *testing.T) {
 		t.Errorf("check decoded as %+v", check.Changes[0])
 	}
 }
+
+func TestEnrichCompanyByDomainOrLinkedinPage(t *testing.T) {
+	c, cap := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, `{"success":true,"data":{"company":{"id":"org_1","domain":"stripe.com","name":"Stripe","headquarters":{"country":"US"}},"enriching":false}}`)
+	})
+	got, err := c.EnrichCompany(context.Background(), "stripe.com")
+	if err != nil {
+		t.Fatalf("EnrichCompany: %v", err)
+	}
+	if got == nil || got.Company.Domain != "stripe.com" || got.Company.Headquarters.Country == nil || *got.Company.Headquarters.Country != "US" {
+		t.Errorf("unexpected company %+v", got)
+	}
+	if _, err := c.EnrichCompanyByLinkedin(context.Background(), "https://www.linkedin.com/company/stripe/"); err != nil {
+		t.Fatalf("EnrichCompanyByLinkedin: %v", err)
+	}
+	if q := cap.requests[0].URL.Query(); cap.requests[0].Method != http.MethodGet || q.Get("domain") != "stripe.com" {
+		t.Errorf("enrich by domain sent %s %s", cap.requests[0].Method, cap.requests[0].URL)
+	}
+	if q := cap.requests[1].URL.Query(); q.Get("linkedin") != "https://www.linkedin.com/company/stripe/" || q.Has("domain") {
+		t.Errorf("enrich by LinkedIn sent %s", cap.requests[1].URL)
+	}
+}
+
+func TestANullDataAnswerIsNilNotAnEmptyValue(t *testing.T) {
+	c, _ := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, `{"success":true,"data":null,"meta":{"requestId":"req_1"}}`)
+	})
+	company, err := c.EnrichCompany(context.Background(), "nobody.example")
+	if err != nil || company != nil {
+		t.Errorf("EnrichCompany = %+v, %v; want nil, nil", company, err)
+	}
+	brand, err := c.Brand(context.Background(), "nobody.example")
+	if err != nil || brand != nil {
+		t.Errorf("Brand = %+v, %v; want nil, nil", brand, err)
+	}
+}
+
+func TestSearchCompaniesPostsTheFiltersAndReturnsThePage(t *testing.T) {
+	c, cap := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, `{"success":true,"data":{"results":[{"id":"org_1","domain":"acme.de"}],"nextCursor":"eyJvIjoxfQ","total":184,"totalIsLowerBound":false}}`)
+	})
+	page, err := c.SearchCompanies(context.Background(), &CompanySearchOptions{
+		Query:                "payroll",
+		Countries:            []string{"DE"},
+		EmployeeCountBuckets: []string{"11-50"},
+		IncludeTotal:         true,
+	})
+	if err != nil {
+		t.Fatalf("SearchCompanies: %v", err)
+	}
+	if len(page.Results) != 1 || page.NextCursor == nil || *page.NextCursor != "eyJvIjoxfQ" || page.Total == nil || *page.Total != 184 {
+		t.Errorf("unexpected page %+v", page)
+	}
+	if cap.requests[0].URL.Path != "/v1/web/companies/search" {
+		t.Errorf("path = %s", cap.requests[0].URL.Path)
+	}
+	body := cap.bodies[0]
+	if body["query"] != "payroll" || body["includeTotal"] != true || len(body) != 4 {
+		t.Errorf("unexpected body %v", body)
+	}
+}
+
+func TestResolveCompanySendsTheNameWithItsHints(t *testing.T) {
+	c, cap := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, `{"success":true,"data":{"candidates":[{"company":{"id":"org_1","domain":"stripe.com"},"score":1,"matchedOn":["domain"]}]}}`)
+	})
+	candidates, err := c.ResolveCompany(context.Background(), "Stripe", &CompanyResolveHints{Country: "US"})
+	if err != nil {
+		t.Fatalf("ResolveCompany: %v", err)
+	}
+	if len(candidates) != 1 || candidates[0].Company.Domain != "stripe.com" || candidates[0].Score != 1 {
+		t.Errorf("unexpected candidates %+v", candidates)
+	}
+	if body := cap.bodies[0]; body["name"] != "Stripe" || body["country"] != "US" || len(body) != 2 {
+		t.Errorf("unexpected body %v", body)
+	}
+	if _, err := c.ResolveCompany(context.Background(), "Stripe", nil); err != nil {
+		t.Fatalf("ResolveCompany without hints: %v", err)
+	}
+	if body := cap.bodies[1]; len(body) != 1 || body["name"] != "Stripe" {
+		t.Errorf("unexpected body without hints %v", body)
+	}
+}

@@ -138,6 +138,30 @@ type HiringChangesOptions struct {
 	IncludeDescriptions bool `json:"includeDescriptions,omitempty"`
 }
 
+// CompanySearchOptions narrows a company search. Each company returned costs 1 credit; the total is free.
+// Since takes a date like 2026-11-01. Pass a page's NextCursor back as Cursor, with the same filters.
+type CompanySearchOptions struct {
+	Query                string   `json:"query,omitempty"`
+	Domain               string   `json:"domain,omitempty"`
+	Countries            []string `json:"countries,omitempty"`
+	IndustryGroups       []string `json:"industryGroups,omitempty"`
+	EmployeeCountBuckets []string `json:"employeeCountBuckets,omitempty"`
+	NaicsCode            string   `json:"naicsCode,omitempty"`
+	FoundedYearMin       int      `json:"foundedYearMin,omitempty"`
+	FoundedYearMax       int      `json:"foundedYearMax,omitempty"`
+	Since                string   `json:"since,omitempty"`
+	Cursor               string   `json:"cursor,omitempty"`
+	Limit                int      `json:"limit,omitempty"`
+	IncludeTotal         bool     `json:"includeTotal,omitempty"`
+}
+
+// CompanyResolveHints are what else you know about the company you are matching by name.
+type CompanyResolveHints struct {
+	Domain   string `json:"domain,omitempty"`
+	Country  string `json:"country,omitempty"`
+	Linkedin string `json:"linkedin,omitempty"`
+}
+
 // NewsOptions narrows a news search. A search costs 1 credit, and one that finds nothing is free.
 type NewsOptions struct {
 	Limit          int            `json:"limit,omitempty"`
@@ -225,6 +249,18 @@ type HiringCounts = JobsIndexCountsDto
 type HiringChangePosting = JobsIndexChangePostingDto
 
 type CompanyHiringChanges = JobsIndexCompanyChangesDto
+
+type Company = CompanyDto
+
+type CompanyHeadquarters = CompanyHeadquartersDto
+
+type CompanyFieldSource = CompanyFieldSourceDto
+
+type CompanyData = CompanyDataDto
+
+type CompanySearchPage = CompanySearchDataDto
+
+type CompanyCandidate = CompanyCandidateDto
 
 type NewsArticle = NewsResultItemDto
 
