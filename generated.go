@@ -89,22 +89,22 @@ func (e BrandColorDtoRole) Valid() bool {
 
 // Defines values for BrandFieldProvenanceDtoSource.
 const (
-	Declared  BrandFieldProvenanceDtoSource = "declared"
-	External  BrandFieldProvenanceDtoSource = "external"
-	Harvested BrandFieldProvenanceDtoSource = "harvested"
-	Inferred  BrandFieldProvenanceDtoSource = "inferred"
+	BrandFieldProvenanceDtoSourceDeclared  BrandFieldProvenanceDtoSource = "declared"
+	BrandFieldProvenanceDtoSourceExternal  BrandFieldProvenanceDtoSource = "external"
+	BrandFieldProvenanceDtoSourceHarvested BrandFieldProvenanceDtoSource = "harvested"
+	BrandFieldProvenanceDtoSourceInferred  BrandFieldProvenanceDtoSource = "inferred"
 )
 
 // Valid indicates whether the value is a known member of the BrandFieldProvenanceDtoSource enum.
 func (e BrandFieldProvenanceDtoSource) Valid() bool {
 	switch e {
-	case Declared:
+	case BrandFieldProvenanceDtoSourceDeclared:
 		return true
-	case External:
+	case BrandFieldProvenanceDtoSourceExternal:
 		return true
-	case Harvested:
+	case BrandFieldProvenanceDtoSourceHarvested:
 		return true
-	case Inferred:
+	case BrandFieldProvenanceDtoSourceInferred:
 		return true
 	default:
 		return false
@@ -131,19 +131,19 @@ func (e BrandFontDtoRole) Valid() bool {
 
 // Defines values for BrandNaicsDtoLevel.
 const (
-	IndustryGroup    BrandNaicsDtoLevel = "industry_group"
-	NationalIndustry BrandNaicsDtoLevel = "national_industry"
-	Sector           BrandNaicsDtoLevel = "sector"
+	BrandNaicsDtoLevelIndustryGroup    BrandNaicsDtoLevel = "industry_group"
+	BrandNaicsDtoLevelNationalIndustry BrandNaicsDtoLevel = "national_industry"
+	BrandNaicsDtoLevelSector           BrandNaicsDtoLevel = "sector"
 )
 
 // Valid indicates whether the value is a known member of the BrandNaicsDtoLevel enum.
 func (e BrandNaicsDtoLevel) Valid() bool {
 	switch e {
-	case IndustryGroup:
+	case BrandNaicsDtoLevelIndustryGroup:
 		return true
-	case NationalIndustry:
+	case BrandNaicsDtoLevelNationalIndustry:
 		return true
-	case Sector:
+	case BrandNaicsDtoLevelSector:
 		return true
 	default:
 		return false
@@ -188,34 +188,34 @@ func (e CallJobStateDtoStatus) Valid() bool {
 
 // Defines values for CompanyFieldSourceDtoSource.
 const (
-	CompanyWebsite CompanyFieldSourceDtoSource = "company_website"
-	EarlierRecord  CompanyFieldSourceDtoSource = "earlier_record"
-	Estimate       CompanyFieldSourceDtoSource = "estimate"
-	OpenData       CompanyFieldSourceDtoSource = "open_data"
-	PublicFiling   CompanyFieldSourceDtoSource = "public_filing"
-	PublicProfile  CompanyFieldSourceDtoSource = "public_profile"
-	Reviewed       CompanyFieldSourceDtoSource = "reviewed"
-	WebMentions    CompanyFieldSourceDtoSource = "web_mentions"
+	CompanyFieldSourceDtoSourceCompanyWebsite CompanyFieldSourceDtoSource = "company_website"
+	CompanyFieldSourceDtoSourceEarlierRecord  CompanyFieldSourceDtoSource = "earlier_record"
+	CompanyFieldSourceDtoSourceEstimate       CompanyFieldSourceDtoSource = "estimate"
+	CompanyFieldSourceDtoSourceOpenData       CompanyFieldSourceDtoSource = "open_data"
+	CompanyFieldSourceDtoSourcePublicFiling   CompanyFieldSourceDtoSource = "public_filing"
+	CompanyFieldSourceDtoSourcePublicProfile  CompanyFieldSourceDtoSource = "public_profile"
+	CompanyFieldSourceDtoSourceReviewed       CompanyFieldSourceDtoSource = "reviewed"
+	CompanyFieldSourceDtoSourceWebMentions    CompanyFieldSourceDtoSource = "web_mentions"
 )
 
 // Valid indicates whether the value is a known member of the CompanyFieldSourceDtoSource enum.
 func (e CompanyFieldSourceDtoSource) Valid() bool {
 	switch e {
-	case CompanyWebsite:
+	case CompanyFieldSourceDtoSourceCompanyWebsite:
 		return true
-	case EarlierRecord:
+	case CompanyFieldSourceDtoSourceEarlierRecord:
 		return true
-	case Estimate:
+	case CompanyFieldSourceDtoSourceEstimate:
 		return true
-	case OpenData:
+	case CompanyFieldSourceDtoSourceOpenData:
 		return true
-	case PublicFiling:
+	case CompanyFieldSourceDtoSourcePublicFiling:
 		return true
-	case PublicProfile:
+	case CompanyFieldSourceDtoSourcePublicProfile:
 		return true
-	case Reviewed:
+	case CompanyFieldSourceDtoSourceReviewed:
 		return true
-	case WebMentions:
+	case CompanyFieldSourceDtoSourceWebMentions:
 		return true
 	default:
 		return false
@@ -224,37 +224,37 @@ func (e CompanyFieldSourceDtoSource) Valid() bool {
 
 // Defines values for CompanySearchRequestDtoEmployeeCountBuckets.
 const (
-	N10001     CompanySearchRequestDtoEmployeeCountBuckets = "10001+"
-	N10015000  CompanySearchRequestDtoEmployeeCountBuckets = "1001-5000"
-	N110       CompanySearchRequestDtoEmployeeCountBuckets = "1-10"
-	N1150      CompanySearchRequestDtoEmployeeCountBuckets = "11-50"
-	N201500    CompanySearchRequestDtoEmployeeCountBuckets = "201-500"
-	N500110000 CompanySearchRequestDtoEmployeeCountBuckets = "5001-10000"
-	N5011000   CompanySearchRequestDtoEmployeeCountBuckets = "501-1000"
-	N51200     CompanySearchRequestDtoEmployeeCountBuckets = "51-200"
-	Unknown    CompanySearchRequestDtoEmployeeCountBuckets = "unknown"
+	CompanySearchRequestDtoEmployeeCountBucketsN10001     CompanySearchRequestDtoEmployeeCountBuckets = "10001+"
+	CompanySearchRequestDtoEmployeeCountBucketsN10015000  CompanySearchRequestDtoEmployeeCountBuckets = "1001-5000"
+	CompanySearchRequestDtoEmployeeCountBucketsN110       CompanySearchRequestDtoEmployeeCountBuckets = "1-10"
+	CompanySearchRequestDtoEmployeeCountBucketsN1150      CompanySearchRequestDtoEmployeeCountBuckets = "11-50"
+	CompanySearchRequestDtoEmployeeCountBucketsN201500    CompanySearchRequestDtoEmployeeCountBuckets = "201-500"
+	CompanySearchRequestDtoEmployeeCountBucketsN500110000 CompanySearchRequestDtoEmployeeCountBuckets = "5001-10000"
+	CompanySearchRequestDtoEmployeeCountBucketsN5011000   CompanySearchRequestDtoEmployeeCountBuckets = "501-1000"
+	CompanySearchRequestDtoEmployeeCountBucketsN51200     CompanySearchRequestDtoEmployeeCountBuckets = "51-200"
+	CompanySearchRequestDtoEmployeeCountBucketsUnknown    CompanySearchRequestDtoEmployeeCountBuckets = "unknown"
 )
 
 // Valid indicates whether the value is a known member of the CompanySearchRequestDtoEmployeeCountBuckets enum.
 func (e CompanySearchRequestDtoEmployeeCountBuckets) Valid() bool {
 	switch e {
-	case N10001:
+	case CompanySearchRequestDtoEmployeeCountBucketsN10001:
 		return true
-	case N10015000:
+	case CompanySearchRequestDtoEmployeeCountBucketsN10015000:
 		return true
-	case N110:
+	case CompanySearchRequestDtoEmployeeCountBucketsN110:
 		return true
-	case N1150:
+	case CompanySearchRequestDtoEmployeeCountBucketsN1150:
 		return true
-	case N201500:
+	case CompanySearchRequestDtoEmployeeCountBucketsN201500:
 		return true
-	case N500110000:
+	case CompanySearchRequestDtoEmployeeCountBucketsN500110000:
 		return true
-	case N5011000:
+	case CompanySearchRequestDtoEmployeeCountBucketsN5011000:
 		return true
-	case N51200:
+	case CompanySearchRequestDtoEmployeeCountBucketsN51200:
 		return true
-	case Unknown:
+	case CompanySearchRequestDtoEmployeeCountBucketsUnknown:
 		return true
 	default:
 		return false
@@ -341,16 +341,16 @@ func (e CrawlRequestDtoSitemap) Valid() bool {
 
 // Defines values for CrawlStatusPageDtoKind.
 const (
-	Batch CrawlStatusPageDtoKind = "batch"
-	Crawl CrawlStatusPageDtoKind = "crawl"
+	CrawlStatusPageDtoKindBatch CrawlStatusPageDtoKind = "batch"
+	CrawlStatusPageDtoKindCrawl CrawlStatusPageDtoKind = "crawl"
 )
 
 // Valid indicates whether the value is a known member of the CrawlStatusPageDtoKind enum.
 func (e CrawlStatusPageDtoKind) Valid() bool {
 	switch e {
-	case Batch:
+	case CrawlStatusPageDtoKindBatch:
 		return true
-	case Crawl:
+	case CrawlStatusPageDtoKindCrawl:
 		return true
 	default:
 		return false
@@ -375,6 +375,129 @@ func (e CrawlStatusPageDtoStatus) Valid() bool {
 	case CrawlStatusPageDtoStatusFailed:
 		return true
 	case CrawlStatusPageDtoStatusRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestorDtoKind.
+const (
+	InvestorDtoKindCompany  InvestorDtoKind = "company"
+	InvestorDtoKindInvestor InvestorDtoKind = "investor"
+)
+
+// Valid indicates whether the value is a known member of the InvestorDtoKind enum.
+func (e InvestorDtoKind) Valid() bool {
+	switch e {
+	case InvestorDtoKindCompany:
+		return true
+	case InvestorDtoKindInvestor:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestorDtoType.
+const (
+	InvestorDtoTypeAccelerator  InvestorDtoType = "accelerator"
+	InvestorDtoTypeAngel        InvestorDtoType = "angel"
+	InvestorDtoTypeAngelNetwork InvestorDtoType = "angel_network"
+	InvestorDtoTypeCvc          InvestorDtoType = "cvc"
+	InvestorDtoTypeFamilyOffice InvestorDtoType = "family_office"
+	InvestorDtoTypeGrowth       InvestorDtoType = "growth"
+	InvestorDtoTypeOther        InvestorDtoType = "other"
+	InvestorDtoTypePe           InvestorDtoType = "pe"
+	InvestorDtoTypeSyndicate    InvestorDtoType = "syndicate"
+	InvestorDtoTypeVc           InvestorDtoType = "vc"
+)
+
+// Valid indicates whether the value is a known member of the InvestorDtoType enum.
+func (e InvestorDtoType) Valid() bool {
+	switch e {
+	case InvestorDtoTypeAccelerator:
+		return true
+	case InvestorDtoTypeAngel:
+		return true
+	case InvestorDtoTypeAngelNetwork:
+		return true
+	case InvestorDtoTypeCvc:
+		return true
+	case InvestorDtoTypeFamilyOffice:
+		return true
+	case InvestorDtoTypeGrowth:
+		return true
+	case InvestorDtoTypeOther:
+		return true
+	case InvestorDtoTypePe:
+		return true
+	case InvestorDtoTypeSyndicate:
+		return true
+	case InvestorDtoTypeVc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestorSearchRequestDtoSort.
+const (
+	InvestorSearchRequestDtoSortChanged       InvestorSearchRequestDtoSort = "changed"
+	InvestorSearchRequestDtoSortLastInvested  InvestorSearchRequestDtoSort = "lastInvested"
+	InvestorSearchRequestDtoSortPortfolioSize InvestorSearchRequestDtoSort = "portfolioSize"
+)
+
+// Valid indicates whether the value is a known member of the InvestorSearchRequestDtoSort enum.
+func (e InvestorSearchRequestDtoSort) Valid() bool {
+	switch e {
+	case InvestorSearchRequestDtoSortChanged:
+		return true
+	case InvestorSearchRequestDtoSortLastInvested:
+		return true
+	case InvestorSearchRequestDtoSortPortfolioSize:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestorSearchRequestDtoTypes.
+const (
+	InvestorSearchRequestDtoTypesAccelerator  InvestorSearchRequestDtoTypes = "accelerator"
+	InvestorSearchRequestDtoTypesAngel        InvestorSearchRequestDtoTypes = "angel"
+	InvestorSearchRequestDtoTypesAngelNetwork InvestorSearchRequestDtoTypes = "angel_network"
+	InvestorSearchRequestDtoTypesCvc          InvestorSearchRequestDtoTypes = "cvc"
+	InvestorSearchRequestDtoTypesFamilyOffice InvestorSearchRequestDtoTypes = "family_office"
+	InvestorSearchRequestDtoTypesGrowth       InvestorSearchRequestDtoTypes = "growth"
+	InvestorSearchRequestDtoTypesOther        InvestorSearchRequestDtoTypes = "other"
+	InvestorSearchRequestDtoTypesPe           InvestorSearchRequestDtoTypes = "pe"
+	InvestorSearchRequestDtoTypesSyndicate    InvestorSearchRequestDtoTypes = "syndicate"
+	InvestorSearchRequestDtoTypesVc           InvestorSearchRequestDtoTypes = "vc"
+)
+
+// Valid indicates whether the value is a known member of the InvestorSearchRequestDtoTypes enum.
+func (e InvestorSearchRequestDtoTypes) Valid() bool {
+	switch e {
+	case InvestorSearchRequestDtoTypesAccelerator:
+		return true
+	case InvestorSearchRequestDtoTypesAngel:
+		return true
+	case InvestorSearchRequestDtoTypesAngelNetwork:
+		return true
+	case InvestorSearchRequestDtoTypesCvc:
+		return true
+	case InvestorSearchRequestDtoTypesFamilyOffice:
+		return true
+	case InvestorSearchRequestDtoTypesGrowth:
+		return true
+	case InvestorSearchRequestDtoTypesOther:
+		return true
+	case InvestorSearchRequestDtoTypesPe:
+		return true
+	case InvestorSearchRequestDtoTypesSyndicate:
+		return true
+	case InvestorSearchRequestDtoTypesVc:
 		return true
 	default:
 		return false
@@ -476,16 +599,16 @@ func (e MonitorCheckSummaryDtoStatus) Valid() bool {
 
 // Defines values for MonitorCheckSummaryDtoTrigger.
 const (
-	Manual    MonitorCheckSummaryDtoTrigger = "manual"
-	Scheduled MonitorCheckSummaryDtoTrigger = "scheduled"
+	MonitorCheckSummaryDtoTriggerManual    MonitorCheckSummaryDtoTrigger = "manual"
+	MonitorCheckSummaryDtoTriggerScheduled MonitorCheckSummaryDtoTrigger = "scheduled"
 )
 
 // Valid indicates whether the value is a known member of the MonitorCheckSummaryDtoTrigger enum.
 func (e MonitorCheckSummaryDtoTrigger) Valid() bool {
 	switch e {
-	case Manual:
+	case MonitorCheckSummaryDtoTriggerManual:
 		return true
-	case Scheduled:
+	case MonitorCheckSummaryDtoTriggerScheduled:
 		return true
 	default:
 		return false
@@ -818,28 +941,28 @@ func (e ResultFeedbackDtoRating) Valid() bool {
 
 // Defines values for ResultFeedbackDtoReasons.
 const (
-	Blocked        ResultFeedbackDtoReasons = "blocked"
-	Formatting     ResultFeedbackDtoReasons = "formatting"
-	MissingContent ResultFeedbackDtoReasons = "missing_content"
-	Other          ResultFeedbackDtoReasons = "other"
-	Slow           ResultFeedbackDtoReasons = "slow"
-	WrongContent   ResultFeedbackDtoReasons = "wrong_content"
+	ResultFeedbackDtoReasonsBlocked        ResultFeedbackDtoReasons = "blocked"
+	ResultFeedbackDtoReasonsFormatting     ResultFeedbackDtoReasons = "formatting"
+	ResultFeedbackDtoReasonsMissingContent ResultFeedbackDtoReasons = "missing_content"
+	ResultFeedbackDtoReasonsOther          ResultFeedbackDtoReasons = "other"
+	ResultFeedbackDtoReasonsSlow           ResultFeedbackDtoReasons = "slow"
+	ResultFeedbackDtoReasonsWrongContent   ResultFeedbackDtoReasons = "wrong_content"
 )
 
 // Valid indicates whether the value is a known member of the ResultFeedbackDtoReasons enum.
 func (e ResultFeedbackDtoReasons) Valid() bool {
 	switch e {
-	case Blocked:
+	case ResultFeedbackDtoReasonsBlocked:
 		return true
-	case Formatting:
+	case ResultFeedbackDtoReasonsFormatting:
 		return true
-	case MissingContent:
+	case ResultFeedbackDtoReasonsMissingContent:
 		return true
-	case Other:
+	case ResultFeedbackDtoReasonsOther:
 		return true
-	case Slow:
+	case ResultFeedbackDtoReasonsSlow:
 		return true
-	case WrongContent:
+	case ResultFeedbackDtoReasonsWrongContent:
 		return true
 	default:
 		return false
@@ -971,22 +1094,22 @@ func (e ScrapeStatusResponseDtoStatus) Valid() bool {
 
 // Defines values for ScreenshotRequestDtoViewport.
 const (
-	Desktop ScreenshotRequestDtoViewport = "desktop"
-	Laptop  ScreenshotRequestDtoViewport = "laptop"
-	Mobile  ScreenshotRequestDtoViewport = "mobile"
-	Tablet  ScreenshotRequestDtoViewport = "tablet"
+	ScreenshotRequestDtoViewportDesktop ScreenshotRequestDtoViewport = "desktop"
+	ScreenshotRequestDtoViewportLaptop  ScreenshotRequestDtoViewport = "laptop"
+	ScreenshotRequestDtoViewportMobile  ScreenshotRequestDtoViewport = "mobile"
+	ScreenshotRequestDtoViewportTablet  ScreenshotRequestDtoViewport = "tablet"
 )
 
 // Valid indicates whether the value is a known member of the ScreenshotRequestDtoViewport enum.
 func (e ScreenshotRequestDtoViewport) Valid() bool {
 	switch e {
-	case Desktop:
+	case ScreenshotRequestDtoViewportDesktop:
 		return true
-	case Laptop:
+	case ScreenshotRequestDtoViewportLaptop:
 		return true
-	case Mobile:
+	case ScreenshotRequestDtoViewportMobile:
 		return true
-	case Tablet:
+	case ScreenshotRequestDtoViewportTablet:
 		return true
 	default:
 		return false
@@ -1061,19 +1184,19 @@ func (e StyleguideColorDtoRole) Valid() bool {
 
 // Defines values for StyleguideComponentsDtoHeadingOnPanel.
 const (
-	Above    StyleguideComponentsDtoHeadingOnPanel = "above"
-	Inside   StyleguideComponentsDtoHeadingOnPanel = "inside"
-	OnBorder StyleguideComponentsDtoHeadingOnPanel = "on-border"
+	StyleguideComponentsDtoHeadingOnPanelAbove    StyleguideComponentsDtoHeadingOnPanel = "above"
+	StyleguideComponentsDtoHeadingOnPanelInside   StyleguideComponentsDtoHeadingOnPanel = "inside"
+	StyleguideComponentsDtoHeadingOnPanelOnBorder StyleguideComponentsDtoHeadingOnPanel = "on-border"
 )
 
 // Valid indicates whether the value is a known member of the StyleguideComponentsDtoHeadingOnPanel enum.
 func (e StyleguideComponentsDtoHeadingOnPanel) Valid() bool {
 	switch e {
-	case Above:
+	case StyleguideComponentsDtoHeadingOnPanelAbove:
 		return true
-	case Inside:
+	case StyleguideComponentsDtoHeadingOnPanelInside:
 		return true
-	case OnBorder:
+	case StyleguideComponentsDtoHeadingOnPanelOnBorder:
 		return true
 	default:
 		return false
@@ -1082,19 +1205,19 @@ func (e StyleguideComponentsDtoHeadingOnPanel) Valid() bool {
 
 // Defines values for StyleguideDecorationDtoKind.
 const (
-	Fill    StyleguideDecorationDtoKind = "fill"
-	Outline StyleguideDecorationDtoKind = "outline"
-	Pattern StyleguideDecorationDtoKind = "pattern"
+	StyleguideDecorationDtoKindFill    StyleguideDecorationDtoKind = "fill"
+	StyleguideDecorationDtoKindOutline StyleguideDecorationDtoKind = "outline"
+	StyleguideDecorationDtoKindPattern StyleguideDecorationDtoKind = "pattern"
 )
 
 // Valid indicates whether the value is a known member of the StyleguideDecorationDtoKind enum.
 func (e StyleguideDecorationDtoKind) Valid() bool {
 	switch e {
-	case Fill:
+	case StyleguideDecorationDtoKindFill:
 		return true
-	case Outline:
+	case StyleguideDecorationDtoKindOutline:
 		return true
-	case Pattern:
+	case StyleguideDecorationDtoKindPattern:
 		return true
 	default:
 		return false
@@ -1133,16 +1256,16 @@ func (e StyleguideFontDtoRole) Valid() bool {
 
 // Defines values for StyleguideWebfontDtoType.
 const (
-	Custom StyleguideWebfontDtoType = "custom"
-	Google StyleguideWebfontDtoType = "google"
+	StyleguideWebfontDtoTypeCustom StyleguideWebfontDtoType = "custom"
+	StyleguideWebfontDtoTypeGoogle StyleguideWebfontDtoType = "google"
 )
 
 // Valid indicates whether the value is a known member of the StyleguideWebfontDtoType enum.
 func (e StyleguideWebfontDtoType) Valid() bool {
 	switch e {
-	case Custom:
+	case StyleguideWebfontDtoTypeCustom:
 		return true
-	case Google:
+	case StyleguideWebfontDtoTypeGoogle:
 		return true
 	default:
 		return false
@@ -1151,13 +1274,13 @@ func (e StyleguideWebfontDtoType) Valid() bool {
 
 // Defines values for WebErrorSuccess.
 const (
-	False WebErrorSuccess = false
+	WebErrorSuccessFalse WebErrorSuccess = false
 )
 
 // Valid indicates whether the value is a known member of the WebErrorSuccess enum.
 func (e WebErrorSuccess) Valid() bool {
 	switch e {
-	case False:
+	case WebErrorSuccessFalse:
 		return true
 	default:
 		return false
@@ -1166,49 +1289,49 @@ func (e WebErrorSuccess) Valid() bool {
 
 // Defines values for WebErrorBodyCode.
 const (
-	FORBIDDEN             WebErrorBodyCode = "FORBIDDEN"
-	IDEMPOTENCYINPROGRESS WebErrorBodyCode = "IDEMPOTENCY_IN_PROGRESS"
-	IDEMPOTENCYKEYREUSED  WebErrorBodyCode = "IDEMPOTENCY_KEY_REUSED"
-	INSUFFICIENTCREDITS   WebErrorBodyCode = "INSUFFICIENT_CREDITS"
-	INTERNALSERVERERROR   WebErrorBodyCode = "INTERNAL_SERVER_ERROR"
-	INVALIDINPUT          WebErrorBodyCode = "INVALID_INPUT"
-	NOTFOUND              WebErrorBodyCode = "NOT_FOUND"
-	SERVICEUNAVAILABLE    WebErrorBodyCode = "SERVICE_UNAVAILABLE"
-	TOOMANYREQUESTS       WebErrorBodyCode = "TOO_MANY_REQUESTS"
-	UNAUTHORIZED          WebErrorBodyCode = "UNAUTHORIZED"
-	UPSTREAMUNREACHABLE   WebErrorBodyCode = "UPSTREAM_UNREACHABLE"
-	VALIDATIONERROR       WebErrorBodyCode = "VALIDATION_ERROR"
-	WORKSPACEBANNED       WebErrorBodyCode = "WORKSPACE_BANNED"
+	WebErrorBodyCodeFORBIDDEN             WebErrorBodyCode = "FORBIDDEN"
+	WebErrorBodyCodeIDEMPOTENCYINPROGRESS WebErrorBodyCode = "IDEMPOTENCY_IN_PROGRESS"
+	WebErrorBodyCodeIDEMPOTENCYKEYREUSED  WebErrorBodyCode = "IDEMPOTENCY_KEY_REUSED"
+	WebErrorBodyCodeINSUFFICIENTCREDITS   WebErrorBodyCode = "INSUFFICIENT_CREDITS"
+	WebErrorBodyCodeINTERNALSERVERERROR   WebErrorBodyCode = "INTERNAL_SERVER_ERROR"
+	WebErrorBodyCodeINVALIDINPUT          WebErrorBodyCode = "INVALID_INPUT"
+	WebErrorBodyCodeNOTFOUND              WebErrorBodyCode = "NOT_FOUND"
+	WebErrorBodyCodeSERVICEUNAVAILABLE    WebErrorBodyCode = "SERVICE_UNAVAILABLE"
+	WebErrorBodyCodeTOOMANYREQUESTS       WebErrorBodyCode = "TOO_MANY_REQUESTS"
+	WebErrorBodyCodeUNAUTHORIZED          WebErrorBodyCode = "UNAUTHORIZED"
+	WebErrorBodyCodeUPSTREAMUNREACHABLE   WebErrorBodyCode = "UPSTREAM_UNREACHABLE"
+	WebErrorBodyCodeVALIDATIONERROR       WebErrorBodyCode = "VALIDATION_ERROR"
+	WebErrorBodyCodeWORKSPACEBANNED       WebErrorBodyCode = "WORKSPACE_BANNED"
 )
 
 // Valid indicates whether the value is a known member of the WebErrorBodyCode enum.
 func (e WebErrorBodyCode) Valid() bool {
 	switch e {
-	case FORBIDDEN:
+	case WebErrorBodyCodeFORBIDDEN:
 		return true
-	case IDEMPOTENCYINPROGRESS:
+	case WebErrorBodyCodeIDEMPOTENCYINPROGRESS:
 		return true
-	case IDEMPOTENCYKEYREUSED:
+	case WebErrorBodyCodeIDEMPOTENCYKEYREUSED:
 		return true
-	case INSUFFICIENTCREDITS:
+	case WebErrorBodyCodeINSUFFICIENTCREDITS:
 		return true
-	case INTERNALSERVERERROR:
+	case WebErrorBodyCodeINTERNALSERVERERROR:
 		return true
-	case INVALIDINPUT:
+	case WebErrorBodyCodeINVALIDINPUT:
 		return true
-	case NOTFOUND:
+	case WebErrorBodyCodeNOTFOUND:
 		return true
-	case SERVICEUNAVAILABLE:
+	case WebErrorBodyCodeSERVICEUNAVAILABLE:
 		return true
-	case TOOMANYREQUESTS:
+	case WebErrorBodyCodeTOOMANYREQUESTS:
 		return true
-	case UNAUTHORIZED:
+	case WebErrorBodyCodeUNAUTHORIZED:
 		return true
-	case UPSTREAMUNREACHABLE:
+	case WebErrorBodyCodeUPSTREAMUNREACHABLE:
 		return true
-	case VALIDATIONERROR:
+	case WebErrorBodyCodeVALIDATIONERROR:
 		return true
-	case WORKSPACEBANNED:
+	case WebErrorBodyCodeWORKSPACEBANNED:
 		return true
 	default:
 		return false
@@ -1235,16 +1358,16 @@ func (e WebScrapeMetadataDtoStructure) Valid() bool {
 
 // Defines values for WebScreenshotDataDtoScreenshotType.
 const (
-	FullPage WebScreenshotDataDtoScreenshotType = "fullPage"
-	Viewport WebScreenshotDataDtoScreenshotType = "viewport"
+	WebScreenshotDataDtoScreenshotTypeFullPage WebScreenshotDataDtoScreenshotType = "fullPage"
+	WebScreenshotDataDtoScreenshotTypeViewport WebScreenshotDataDtoScreenshotType = "viewport"
 )
 
 // Valid indicates whether the value is a known member of the WebScreenshotDataDtoScreenshotType enum.
 func (e WebScreenshotDataDtoScreenshotType) Valid() bool {
 	switch e {
-	case FullPage:
+	case WebScreenshotDataDtoScreenshotTypeFullPage:
 		return true
-	case Viewport:
+	case WebScreenshotDataDtoScreenshotTypeViewport:
 		return true
 	default:
 		return false
@@ -1253,19 +1376,19 @@ func (e WebScreenshotDataDtoScreenshotType) Valid() bool {
 
 // Defines values for WebStructuredEntityDtoSource.
 const (
-	JSONLd    WebStructuredEntityDtoSource = "json-ld"
-	Microdata WebStructuredEntityDtoSource = "microdata"
-	Opengraph WebStructuredEntityDtoSource = "opengraph"
+	WebStructuredEntityDtoSourceJSONLd    WebStructuredEntityDtoSource = "json-ld"
+	WebStructuredEntityDtoSourceMicrodata WebStructuredEntityDtoSource = "microdata"
+	WebStructuredEntityDtoSourceOpengraph WebStructuredEntityDtoSource = "opengraph"
 )
 
 // Valid indicates whether the value is a known member of the WebStructuredEntityDtoSource enum.
 func (e WebStructuredEntityDtoSource) Valid() bool {
 	switch e {
-	case JSONLd:
+	case WebStructuredEntityDtoSourceJSONLd:
 		return true
-	case Microdata:
+	case WebStructuredEntityDtoSourceMicrodata:
 		return true
-	case Opengraph:
+	case WebStructuredEntityDtoSourceOpengraph:
 		return true
 	default:
 		return false
@@ -1292,16 +1415,16 @@ func (e WebStyleguideDataDtoMode) Valid() bool {
 
 // Defines values for WebUsageDtoFreshness.
 const (
-	Cache WebUsageDtoFreshness = "cache"
-	Fresh WebUsageDtoFreshness = "fresh"
+	WebUsageDtoFreshnessCache WebUsageDtoFreshness = "cache"
+	WebUsageDtoFreshnessFresh WebUsageDtoFreshness = "fresh"
 )
 
 // Valid indicates whether the value is a known member of the WebUsageDtoFreshness enum.
 func (e WebUsageDtoFreshness) Valid() bool {
 	switch e {
-	case Cache:
+	case WebUsageDtoFreshnessCache:
 		return true
-	case Fresh:
+	case WebUsageDtoFreshnessFresh:
 		return true
 	default:
 		return false
@@ -1388,19 +1511,19 @@ func (e BrandLogoParamsType) Valid() bool {
 
 // Defines values for LogoServeParamsFallback.
 const (
-	Monogram    LogoServeParamsFallback = "monogram"
-	N404        LogoServeParamsFallback = "404"
-	Transparent LogoServeParamsFallback = "transparent"
+	LogoServeParamsFallbackMonogram    LogoServeParamsFallback = "monogram"
+	LogoServeParamsFallbackN404        LogoServeParamsFallback = "404"
+	LogoServeParamsFallbackTransparent LogoServeParamsFallback = "transparent"
 )
 
 // Valid indicates whether the value is a known member of the LogoServeParamsFallback enum.
 func (e LogoServeParamsFallback) Valid() bool {
 	switch e {
-	case Monogram:
+	case LogoServeParamsFallbackMonogram:
 		return true
-	case N404:
+	case LogoServeParamsFallbackN404:
 		return true
-	case Transparent:
+	case LogoServeParamsFallbackTransparent:
 		return true
 	default:
 		return false
@@ -2342,6 +2465,222 @@ type ImagesRequestDto struct {
 // ImagesResponseDto defines model for ImagesResponseDto.
 type ImagesResponseDto struct {
 	Data WebImagesDataDto `json:"data"`
+}
+
+// InvestedCompanyDto defines model for InvestedCompanyDto.
+type InvestedCompanyDto struct {
+	// Domain Example: stripe.com
+	Domain *string `json:"domain"`
+
+	// ID Example: 019df869-6adc-7a5c-92d5-2ff4cad2603c
+	ID string `json:"id"`
+
+	// Name Example: Stripe
+	Name *string `json:"name"`
+}
+
+// InvestmentDto defines model for InvestmentDto.
+type InvestmentDto struct {
+	Company InvestedCompanyDto `json:"company"`
+
+	// FirstInvestedAt Example: 2019-02-11T00:00:00.000Z
+	FirstInvestedAt *string `json:"firstInvestedAt"`
+
+	// LastInvestedAt Example: 2022-05-12T00:00:00.000Z
+	LastInvestedAt *string `json:"lastInvestedAt"`
+
+	// Rounds Rounds of this company the investor took part in.
+	//
+	// Example: 3
+	Rounds float32 `json:"rounds"`
+
+	// Stages Example: ["seed","series-a"]
+	Stages []string `json:"stages"`
+}
+
+// InvestorDataDto defines model for InvestorDataDto.
+type InvestorDataDto struct {
+	Investor InvestorDto `json:"investor"`
+}
+
+// InvestorDto defines model for InvestorDto.
+type InvestorDto struct {
+	// Aliases Other names they go by.
+	//
+	// Example: ["Sequoia"]
+	Aliases     []string `json:"aliases"`
+	Description *string  `json:"description"`
+
+	// Domain Example: sequoiacap.com
+	Domain *string `json:"domain"`
+
+	// FoundedYear Example: 1972
+	FoundedYear  *float32               `json:"foundedYear"`
+	Headquarters CompanyHeadquartersDto `json:"headquarters"`
+
+	// ID Stable id for this investor.
+	//
+	// Example: 019df869-684f-7e28-ab6f-7ee46b4abebd
+	ID string `json:"id"`
+
+	// Kind investor for an investment firm or fund; company for an operating company that also invests.
+	//
+	// Example: investor
+	Kind InvestorDtoKind `json:"kind"`
+
+	// LinkedinURL Example: https://www.linkedin.com/company/sequoia/
+	LinkedinURL *string `json:"linkedinUrl"`
+
+	// Name Example: Sequoia Capital
+	Name      *string                     `json:"name"`
+	Portfolio InvestorPortfolioSummaryDto `json:"portfolio"`
+
+	// Type Example: vc
+	Type *InvestorDtoType `json:"type"`
+
+	// UpdatedAt When this record last changed.
+	//
+	// Example: 2026-12-04T10:00:00.000Z
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// InvestorDtoKind investor for an investment firm or fund; company for an operating company that also invests.
+//
+// Example: investor
+type InvestorDtoKind string
+
+// InvestorDtoType Example: vc
+type InvestorDtoType string
+
+// InvestorPortfolioDataDto defines model for InvestorPortfolioDataDto.
+type InvestorPortfolioDataDto struct {
+	Companies []InvestmentDto `json:"companies"`
+
+	// NextCursor Pass this as cursor for the next page. Null on the last page.
+	NextCursor *string `json:"nextCursor"`
+
+	// Total Companies in the whole portfolio.
+	//
+	// Example: 412
+	Total float32 `json:"total"`
+}
+
+// InvestorPortfolioResponseDto defines model for InvestorPortfolioResponseDto.
+type InvestorPortfolioResponseDto struct {
+	// Data Null when we hold no investor with this id. A miss is free.
+	Data *InvestorPortfolioDataDto `json:"data"`
+}
+
+// InvestorPortfolioSummaryDto defines model for InvestorPortfolioSummaryDto.
+type InvestorPortfolioSummaryDto struct {
+	// Companies Companies backed, across the rounds we know of.
+	//
+	// Example: 412
+	Companies float32 `json:"companies"`
+
+	// FirstInvestedAt Date of the earliest round we know of.
+	//
+	// Example: 2015-04-02T00:00:00.000Z
+	FirstInvestedAt *string `json:"firstInvestedAt"`
+
+	// LastInvestedAt Date of the most recent round we know of.
+	//
+	// Example: 2026-10-28T00:00:00.000Z
+	LastInvestedAt *string `json:"lastInvestedAt"`
+
+	// Stages Example: ["seed","series-a","series-b"]
+	Stages []string `json:"stages"`
+}
+
+// InvestorResponseDto defines model for InvestorResponseDto.
+type InvestorResponseDto struct {
+	// Data Null when we hold no investor with this id. A miss is free.
+	Data *InvestorDataDto `json:"data"`
+}
+
+// InvestorSearchDataDto defines model for InvestorSearchDataDto.
+type InvestorSearchDataDto struct {
+	// NextCursor Pass this as cursor for the next page. Null on the last page.
+	NextCursor *string       `json:"nextCursor"`
+	Results    []InvestorDto `json:"results"`
+
+	// Total Matches across all pages, when asked for.
+	//
+	// Example: 640
+	Total *float32 `json:"total,omitempty"`
+
+	// TotalIsLowerBound True when there are at least this many matches but we stopped counting.
+	//
+	// Example: false
+	TotalIsLowerBound *bool `json:"totalIsLowerBound,omitempty"`
+}
+
+// InvestorSearchRequestDto defines model for InvestorSearchRequestDto.
+type InvestorSearchRequestDto struct {
+	// Countries Headquarters countries as two-letter ISO 3166 codes (any of them).
+	//
+	// Example: ["US","IN"]
+	Countries *[]string `json:"countries,omitempty"`
+
+	// Cursor The nextCursor from the previous page. Send the same filters and sort with it.
+	Cursor *string `json:"cursor,omitempty"`
+
+	// Domain Only the investor at this domain.
+	//
+	// Example: sequoiacap.com
+	Domain *string `json:"domain,omitempty"`
+
+	// IncludeTotal Also return the number of investors that match across all pages. Free. Above 10,000 it is reported as 10,000 with totalIsLowerBound set.
+	//
+	// Example: true
+	IncludeTotal *bool `json:"includeTotal,omitempty"`
+
+	// LastInvestedAfter Only investors whose most recent round we know of is on or after this date.
+	//
+	// Example: 2026-01-01
+	LastInvestedAfter *string `json:"lastInvestedAfter,omitempty"`
+
+	// Limit Investors per page. Each investor returned costs 1 credit.
+	Limit *int `json:"limit,omitempty"`
+
+	// MinPortfolioSize Only investors that backed at least this many companies.
+	//
+	// Example: 10
+	MinPortfolioSize *int `json:"minPortfolioSize,omitempty"`
+
+	// Query Words to find in the investor name, other names or domain.
+	//
+	// Example: sequoia
+	Query *string `json:"query,omitempty"`
+
+	// Since Only investors whose record changed on or after this date.
+	//
+	// Example: 2026-11-01
+	Since *string `json:"since,omitempty"`
+
+	// Sort Order of results: changed (oldest change first, the order to page the whole index in), portfolioSize (most companies backed first) or lastInvested (most recent round first). With a query, results rank by relevance first.
+	Sort *InvestorSearchRequestDtoSort `json:"sort,omitempty"`
+
+	// Stages Stages the investor has backed rounds at (any of them), like pre-seed, seed, series-a, series-b, growth.
+	//
+	// Example: ["seed","series-a"]
+	Stages *[]string `json:"stages,omitempty"`
+
+	// Types Investor types (any of them).
+	//
+	// Example: ["vc","accelerator"]
+	Types *[]InvestorSearchRequestDtoTypes `json:"types,omitempty"`
+}
+
+// InvestorSearchRequestDtoSort Order of results: changed (oldest change first, the order to page the whole index in), portfolioSize (most companies backed first) or lastInvested (most recent round first). With a query, results rank by relevance first.
+type InvestorSearchRequestDtoSort string
+
+// InvestorSearchRequestDtoTypes defines model for InvestorSearchRequestDto.Types.
+type InvestorSearchRequestDtoTypes string
+
+// InvestorSearchResponseDto defines model for InvestorSearchResponseDto.
+type InvestorSearchResponseDto struct {
+	Data InvestorSearchDataDto `json:"data"`
 }
 
 // JobsIndexChangePostingDto defines model for JobsIndexChangePostingDto.
@@ -4685,6 +5024,21 @@ type JobsIndexSearchParams struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
+// InvestorsSearchParams defines parameters for InvestorsSearch.
+type InvestorsSearchParams struct {
+	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// InvestorsPortfolioParams defines parameters for InvestorsPortfolio.
+type InvestorsPortfolioParams struct {
+	// Limit Companies per page.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor The nextCursor from the previous page.
+	Cursor interface{} `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
 // ScrapeLinksParams defines parameters for ScrapeLinks.
 type ScrapeLinksParams struct {
 	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
@@ -4805,6 +5159,9 @@ type JobsIndexChangesJSONRequestBody = JobsIndexChangesRequestDto
 
 // JobsIndexSearchJSONRequestBody defines body for JobsIndexSearch for application/json ContentType.
 type JobsIndexSearchJSONRequestBody = JobsIndexSearchRequestDto
+
+// InvestorsSearchJSONRequestBody defines body for InvestorsSearch for application/json ContentType.
+type InvestorsSearchJSONRequestBody = InvestorSearchRequestDto
 
 // ScrapeLinksJSONRequestBody defines body for ScrapeLinks for application/json ContentType.
 type ScrapeLinksJSONRequestBody = ScrapeFormatRequestDto
