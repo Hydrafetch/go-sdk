@@ -162,6 +162,31 @@ type CompanyResolveHints struct {
 	Linkedin string `json:"linkedin,omitempty"`
 }
 
+// InvestorSearchOptions narrows an investor search. Each investor returned costs 1 credit; the total is free.
+// Types are vc, pe, cvc, growth, family_office, accelerator, syndicate, angel_network, angel and other.
+// Sort is changed (the default), portfolioSize or lastInvested. LastInvestedAfter and Since take a date like 2026-11-01.
+// Pass a page's NextCursor back as Cursor, with the same filters and sort.
+type InvestorSearchOptions struct {
+	Query             string   `json:"query,omitempty"`
+	Domain            string   `json:"domain,omitempty"`
+	Types             []string `json:"types,omitempty"`
+	Stages            []string `json:"stages,omitempty"`
+	Countries         []string `json:"countries,omitempty"`
+	LastInvestedAfter string   `json:"lastInvestedAfter,omitempty"`
+	MinPortfolioSize  int      `json:"minPortfolioSize,omitempty"`
+	Sort              string   `json:"sort,omitempty"`
+	Since             string   `json:"since,omitempty"`
+	Cursor            string   `json:"cursor,omitempty"`
+	Limit             int      `json:"limit,omitempty"`
+	IncludeTotal      bool     `json:"includeTotal,omitempty"`
+}
+
+// InvestorPortfolioOptions pages a portfolio. Each 10 companies returned cost 1 credit.
+type InvestorPortfolioOptions struct {
+	Cursor string
+	Limit  int
+}
+
 // NewsOptions narrows a news search. A search costs 1 credit, and one that finds nothing is free.
 type NewsOptions struct {
 	Limit          int            `json:"limit,omitempty"`
@@ -261,6 +286,20 @@ type CompanyData = CompanyDataDto
 type CompanySearchPage = CompanySearchDataDto
 
 type CompanyCandidate = CompanyCandidateDto
+
+type Investor = InvestorDto
+
+type InvestorPortfolioSummary = InvestorPortfolioSummaryDto
+
+type InvestorData = InvestorDataDto
+
+type InvestorSearchPage = InvestorSearchDataDto
+
+type Investment = InvestmentDto
+
+type InvestedCompany = InvestedCompanyDto
+
+type InvestorPortfolioPage = InvestorPortfolioDataDto
 
 type NewsArticle = NewsResultItemDto
 

@@ -252,6 +252,49 @@ for {
 
 Enrich costs 5 credits per company found, search 1 credit per company returned with the total free, and a match 1 credit when it returns a candidate. A company we cannot find, a search with no results and a name that matches nothing are free.
 
+## Investors
+
+Find investment firms, and companies that also invest, by type, the stages they back, country, how recently they invested and how many companies they backed, then read any investor's portfolio:
+
+```go
+page, err := hf.SearchInvestors(ctx, &hydrafetch.InvestorSearchOptions{
+	Types:             []string{"vc"},
+	Stages:            []string{"seed"},
+	Countries:         []string{"IN"},
+	LastInvestedAfter: "2026-01-01",
+	Sort:              "portfolioSize",
+	IncludeTotal:      true,
+})
+for _, inv := range page.Results {
+	fmt.Println(inv.ID, inv.Kind, inv.Portfolio.Companies)
+}
+
+id := page.Results[0].ID
+found, err := hf.GetInvestor(ctx, id)
+if found != nil {
+	fmt.Println(found.Investor.Portfolio.Stages)
+}
+
+opts := &hydrafetch.InvestorPortfolioOptions{Limit: 50}
+for {
+	companies, err := hf.InvestorPortfolio(ctx, id, opts)
+	if err != nil || companies == nil {
+		return err
+	}
+	for _, c := range companies.Companies {
+		fmt.Println(c.Company.ID, c.Rounds, c.Stages)
+	}
+	if companies.NextCursor == nil {
+		break
+	}
+	opts.Cursor = *companies.NextCursor
+}
+```
+
+`Kind` is `investor` for a firm or fund and `company` for an operating company that also invests. `Sort` is `changed` (the default, for paging the whole index or syncing with `Since`), `portfolioSize` or `lastInvested`; with a `Query`, results rank by relevance first. Portfolio companies come most recent round first. `GetInvestor` and `InvestorPortfolio` return nil for an id we do not hold, and an id that was merged into another investor answers with that investor.
+
+Search costs 1 credit per investor returned with the total free, get 1 credit per investor found, and a portfolio 1 credit per 10 companies returned. A search with no results and an id we do not hold are free.
+
 ## Monitors
 
 Watch pages, a whole site or a search on a schedule and hear about what changed. Monitors are available on paid plans.
@@ -381,6 +424,9 @@ hf, err := hydrafetch.New("hf_...",
 | `EnrichCompany(ctx, domain)`, `EnrichCompanyByLinkedin(ctx, url)` | `*CompanyData`, nil when not found | 5 per company found |
 | `SearchCompanies(ctx, *CompanySearchOptions)` | `*CompanySearchPage` (`Results`, `NextCursor`, `Total`) | 1 per company returned |
 | `ResolveCompany(ctx, name, *CompanyResolveHints)` | `[]CompanyCandidate`, best first | 1 when it returns a candidate |
+| `SearchInvestors(ctx, *InvestorSearchOptions)` | `*InvestorSearchPage` (`Results`, `NextCursor`, `Total`) | 1 per investor returned |
+| `GetInvestor(ctx, id)` | `*InvestorData`, or nil when not found | 1 per investor found |
+| `InvestorPortfolio(ctx, id, *InvestorPortfolioOptions)` | `*InvestorPortfolioPage` (`Companies`, `NextCursor`, `Total`), or nil when not found | 1 per 10 companies |
 | `Extract(ctx, urls, *ExtractOptions)` | `*ExtractResult` | 5 per URL |
 | `Brand(ctx, domain)` | `*BrandResult`, nil when the domain cannot be resolved | 5 |
 | `Logo(ctx, domain, *LogoOptions)` | `*LogoResult`, or nil | 1 |

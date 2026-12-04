@@ -831,3 +831,74 @@ func TestResolveCompanySendsTheNameWithItsHints(t *testing.T) {
 		t.Errorf("unexpected body without hints %v", body)
 	}
 }
+
+func TestSearchInvestorsPostsTheFiltersAndReturnsThePage(t *testing.T) {
+	c, cap := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, `{"success":true,"data":{"results":[{"id":"inv_1","kind":"investor","name":"Acme Ventures","type":"vc","headquarters":{"country":"IN"},"portfolio":{"companies":214,"stages":["seed"]}}],"nextCursor":"eyJvIjoxfQ","total":96,"totalIsLowerBound":false}}`)
+	})
+	page, err := c.SearchInvestors(context.Background(), &InvestorSearchOptions{
+		Types:             []string{"vc"},
+		Stages:            []string{"seed"},
+		LastInvestedAfter: "2026-01-01",
+		Sort:              "portfolioSize",
+	})
+	if err != nil {
+		t.Fatalf("SearchInvestors: %v", err)
+	}
+	if len(page.Results) != 1 || page.Results[0].Kind != InvestorDtoKindInvestor || page.Results[0].Portfolio.Companies != 214 || page.NextCursor == nil || *page.NextCursor != "eyJvIjoxfQ" {
+		t.Errorf("unexpected page %+v", page)
+	}
+	if cap.requests[0].Method != http.MethodPost || cap.requests[0].URL.Path != "/v1/web/investors/search" {
+		t.Errorf("sent %s %s", cap.requests[0].Method, cap.requests[0].URL.Path)
+	}
+	if body := cap.bodies[0]; body["sort"] != "portfolioSize" || body["lastInvestedAfter"] != "2026-01-01" || len(body) != 4 {
+		t.Errorf("unexpected body %v", body)
+	}
+}
+
+func TestGetInvestorReadsOneInvestorAndNilForAnUnknownId(t *testing.T) {
+	c, cap := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/inv_1") {
+			writeJSON(w, 200, `{"success":true,"data":{"investor":{"id":"inv_1","kind":"company","name":"Acme Corp","portfolio":{"companies":3,"stages":[]}}}}`)
+			return
+		}
+		writeJSON(w, 200, `{"success":true,"data":null}`)
+	})
+	found, err := c.GetInvestor(context.Background(), "inv_1")
+	if err != nil {
+		t.Fatalf("GetInvestor: %v", err)
+	}
+	if found == nil || found.Investor.ID != "inv_1" || found.Investor.Kind != InvestorDtoKindCompany || found.Investor.Portfolio.Companies != 3 {
+		t.Errorf("unexpected investor %+v", found)
+	}
+	missing, err := c.GetInvestor(context.Background(), "nobody")
+	if err != nil || missing != nil {
+		t.Errorf("GetInvestor(nobody) = %+v, %v; want nil, nil", missing, err)
+	}
+	if cap.requests[0].Method != http.MethodGet || cap.requests[0].URL.Path != "/v1/web/investors/inv_1" {
+		t.Errorf("sent %s %s", cap.requests[0].Method, cap.requests[0].URL.Path)
+	}
+}
+
+func TestInvestorPortfolioSendsTheCursorAndLimit(t *testing.T) {
+	c, cap := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, `{"success":true,"data":{"companies":[{"company":{"id":"org_1","name":"Northwind","domain":"northwind.ai"},"rounds":2,"stages":["seed","series-a"],"lastInvestedAt":"2026-03-03T00:00:00.000Z"}],"nextCursor":null,"total":1}}`)
+	})
+	page, err := c.InvestorPortfolio(context.Background(), "inv_1", &InvestorPortfolioOptions{Cursor: "eyJvIjoxMH0", Limit: 25})
+	if err != nil {
+		t.Fatalf("InvestorPortfolio: %v", err)
+	}
+	if page == nil || len(page.Companies) != 1 || page.Companies[0].Rounds != 2 || page.Companies[0].Company.Domain == nil || *page.Companies[0].Company.Domain != "northwind.ai" || page.NextCursor != nil {
+		t.Errorf("unexpected page %+v", page)
+	}
+	req := cap.requests[0]
+	if req.URL.Path != "/v1/web/investors/inv_1/portfolio" || req.URL.Query().Get("cursor") != "eyJvIjoxMH0" || req.URL.Query().Get("limit") != "25" {
+		t.Errorf("sent %s", req.URL)
+	}
+	if _, err := c.InvestorPortfolio(context.Background(), "inv_1", nil); err != nil {
+		t.Fatalf("InvestorPortfolio without options: %v", err)
+	}
+	if cap.requests[1].URL.RawQuery != "" {
+		t.Errorf("sent a query without options: %s", cap.requests[1].URL.RawQuery)
+	}
+}

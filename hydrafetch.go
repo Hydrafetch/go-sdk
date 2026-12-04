@@ -496,6 +496,45 @@ func (c *Client) ResolveCompany(ctx context.Context, name string, hints *Company
 	return out.Candidates, nil
 }
 
+// SearchInvestors returns one page of investors that match the filters: firms and funds, and companies that also invest.
+func (c *Client) SearchInvestors(ctx context.Context, opts *InvestorSearchOptions) (*InvestorSearchPage, error) {
+	if opts == nil {
+		opts = &InvestorSearchOptions{}
+	}
+	var out InvestorSearchPage
+	if err := c.do(ctx, http.MethodPost, "/v1/web/investors/search", opts, nil, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetInvestor returns one investor with a summary of its portfolio, or nil for an id we do not hold.
+func (c *Client) GetInvestor(ctx context.Context, id string) (*InvestorData, error) {
+	var out *InvestorData
+	if err := c.do(ctx, http.MethodGet, "/v1/web/investors/"+url.PathEscape(id), nil, nil, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// InvestorPortfolio returns one page of the companies an investor backed, most recent round first, or nil for an id we do not hold.
+func (c *Client) InvestorPortfolio(ctx context.Context, id string, opts *InvestorPortfolioOptions) (*InvestorPortfolioPage, error) {
+	q := url.Values{}
+	if opts != nil {
+		if opts.Cursor != "" {
+			q.Set("cursor", opts.Cursor)
+		}
+		if opts.Limit > 0 {
+			q.Set("limit", strconv.Itoa(opts.Limit))
+		}
+	}
+	var out *InvestorPortfolioPage
+	if err := c.do(ctx, http.MethodGet, "/v1/web/investors/"+url.PathEscape(id)+"/portfolio", nil, q, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *Client) Brand(ctx context.Context, domain string) (*BrandResult, error) {
 	var out *BrandResult
 	if err := c.do(ctx, http.MethodGet, "/v1/web/brand", nil, url.Values{"domain": {domain}}, &out); err != nil {
