@@ -504,6 +504,36 @@ func (e InvestorSearchRequestDtoTypes) Valid() bool {
 	}
 }
 
+// Defines values for JobsIndexSearchRequestDtoMaxEducation.
+const (
+	JobsIndexSearchRequestDtoMaxEducationAssociate  JobsIndexSearchRequestDtoMaxEducation = "associate"
+	JobsIndexSearchRequestDtoMaxEducationBachelor   JobsIndexSearchRequestDtoMaxEducation = "bachelor"
+	JobsIndexSearchRequestDtoMaxEducationHighSchool JobsIndexSearchRequestDtoMaxEducation = "high_school"
+	JobsIndexSearchRequestDtoMaxEducationMaster     JobsIndexSearchRequestDtoMaxEducation = "master"
+	JobsIndexSearchRequestDtoMaxEducationNone       JobsIndexSearchRequestDtoMaxEducation = "none"
+	JobsIndexSearchRequestDtoMaxEducationPhd        JobsIndexSearchRequestDtoMaxEducation = "phd"
+)
+
+// Valid indicates whether the value is a known member of the JobsIndexSearchRequestDtoMaxEducation enum.
+func (e JobsIndexSearchRequestDtoMaxEducation) Valid() bool {
+	switch e {
+	case JobsIndexSearchRequestDtoMaxEducationAssociate:
+		return true
+	case JobsIndexSearchRequestDtoMaxEducationBachelor:
+		return true
+	case JobsIndexSearchRequestDtoMaxEducationHighSchool:
+		return true
+	case JobsIndexSearchRequestDtoMaxEducationMaster:
+		return true
+	case JobsIndexSearchRequestDtoMaxEducationNone:
+		return true
+	case JobsIndexSearchRequestDtoMaxEducationPhd:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LogoDescriptionDtoVariant.
 const (
 	LogoDescriptionDtoVariantDark  LogoDescriptionDtoVariant = "dark"
@@ -2800,8 +2830,18 @@ type JobsIndexJobDto struct {
 	// Example: acme.com
 	Domain string `json:"domain"`
 
+	// Education Lowest education the posting requires: high_school, associate, bachelor, master or phd, or none when it says no degree is needed. Null when it does not say.
+	//
+	// Example: bachelor
+	Education *string `json:"education"`
+
 	// EmploymentType Example: Full-time
 	EmploymentType *string `json:"employmentType"`
+
+	// ExperienceYears Fewest years of experience the posting asks for. Null when it does not say, or only prefers it.
+	//
+	// Example: 3
+	ExperienceYears *float32 `json:"experienceYears"`
 
 	// FirstSeenAt When we first saw it open.
 	//
@@ -2823,11 +2863,29 @@ type JobsIndexJobDto struct {
 	// Remote Example: false
 	Remote *bool `json:"remote"`
 
+	// Seniority Level read from the title: intern, junior, senior, lead, manager, director, vp or c-level. Null when the title does not say.
+	//
+	// Example: senior
+	Seniority *string `json:"seniority"`
+
+	// Skills Tools and technologies the title and description name.
+	//
+	// Example: ["Python","PostgreSQL"]
+	Skills []string `json:"skills"`
+
 	// Title Example: Senior Data Engineer
 	Title string `json:"title"`
 
 	// URL Link to the employer's posting.
 	URL *string `json:"url"`
+
+	// VisaSponsorship True when the posting says it sponsors work visas, false when it says it does not. Null when it does not say.
+	VisaSponsorship *bool `json:"visaSponsorship"`
+
+	// WorkArrangement onsite, hybrid or remote, when the posting says. Null when it does not.
+	//
+	// Example: hybrid
+	WorkArrangement *string `json:"workArrangement"`
 }
 
 // JobsIndexPayDto defines model for JobsIndexPayDto.
@@ -2867,6 +2925,16 @@ type JobsIndexSearchRequestDto struct {
 	// Example: Berlin
 	Location *string `json:"location,omitempty"`
 
+	// MaxEducation Only jobs whose posting requires at most this level: none, high_school, associate, bachelor, master or phd. Jobs that state no requirement are left out.
+	//
+	// Example: bachelor
+	MaxEducation *JobsIndexSearchRequestDtoMaxEducation `json:"maxEducation,omitempty"`
+
+	// MaxExperienceYears Only jobs whose posting asks for at most this many years of experience. Jobs that state no number are left out.
+	//
+	// Example: 2
+	MaxExperienceYears *int `json:"maxExperienceYears,omitempty"`
+
 	// PostedWithinDays Only jobs posted in the last N days. A job the board gives no date for counts from when it appeared on a board we were already reading, and is left out when it was already listed the first time we read the company.
 	//
 	// Example: 7
@@ -2881,7 +2949,17 @@ type JobsIndexSearchRequestDto struct {
 	//
 	// Example: false
 	RemoteOnly *bool `json:"remoteOnly,omitempty"`
+
+	// VisaSponsorship true keeps only jobs whose posting says it sponsors a work visa, false only those that say it does not. Jobs that do not say are left out either way.
+	//
+	// Example: true
+	VisaSponsorship *bool `json:"visaSponsorship,omitempty"`
 }
+
+// JobsIndexSearchRequestDtoMaxEducation Only jobs whose posting requires at most this level: none, high_school, associate, bachelor, master or phd. Jobs that state no requirement are left out.
+//
+// Example: bachelor
+type JobsIndexSearchRequestDtoMaxEducation string
 
 // JobsIndexSearchResponseDto defines model for JobsIndexSearchResponseDto.
 type JobsIndexSearchResponseDto struct {
@@ -5036,7 +5114,7 @@ type InvestorsPortfolioParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Cursor The nextCursor from the previous page.
-	Cursor interface{} `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
 // ScrapeLinksParams defines parameters for ScrapeLinks.
@@ -5052,10 +5130,10 @@ type LogoServeParams struct {
 	Theme    *LogoServeParamsTheme    `form:"theme,omitempty" json:"theme,omitempty"`
 
 	// Size Longest edge in pixels. Bounds the placeholder; a stored logo is served as-is.
-	Size interface{} `form:"size,omitempty" json:"size,omitempty"`
+	Size *int `form:"size,omitempty" json:"size,omitempty"`
 
 	// Token Your publishable key.
-	Token interface{} `form:"token" json:"token"`
+	Token string `form:"token" json:"token"`
 }
 
 // LogoServeParamsFallback defines parameters for LogoServe.

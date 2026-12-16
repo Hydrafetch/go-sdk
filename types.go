@@ -129,6 +129,9 @@ type SearchJobsOptions struct {
 	Location            string `json:"location,omitempty"`
 	Country             string `json:"country,omitempty"`
 	RemoteOnly          bool   `json:"remoteOnly,omitempty"`
+	VisaSponsorship     *bool  `json:"visaSponsorship,omitempty"`
+	MaxExperienceYears  *int   `json:"maxExperienceYears,omitempty"`
+	MaxEducation        string `json:"maxEducation,omitempty"`
 	PostedWithinDays    int    `json:"postedWithinDays,omitempty"`
 	Limit               int    `json:"limit,omitempty"`
 	IncludeDescriptions bool   `json:"includeDescriptions,omitempty"`
