@@ -1696,8 +1696,10 @@ type BrandAssetDtoVariant string
 
 // BrandBatchDto defines model for BrandBatchDto.
 type BrandBatchDto struct {
-	// Domains Example: ["stripe.com","linear.app"]
-	Domains *[]string `json:"domains,omitempty"`
+	// Domains The domains to resolve, up to 50 in one request.
+	//
+	// Example: ["stripe.com","linear.app"]
+	Domains []string `json:"domains"`
 }
 
 // BrandBatchResponseDto defines model for BrandBatchResponseDto.
@@ -3527,7 +3529,9 @@ type NewsRequestDto struct {
 	// Query What to find news about.
 	//
 	// Example: startup raises series A
-	Query         string            `json:"query"`
+	Query string `json:"query"`
+
+	// ScrapeOptions How to scrape each result when scrapeResults is on. Same options as a single scrape.
 	ScrapeOptions *ScrapeOptionsDto `json:"scrapeOptions,omitempty"`
 
 	// ScrapeResults When true, each article also comes back with its page read and returned as clean data, at 1 additional credit per article read.
@@ -3678,8 +3682,10 @@ type ScrapeFormatRequestDto struct {
 	// IncludeTags CSS selectors to keep. When set, only matching elements are considered.
 	//
 	// Example: ["article","main"]
-	IncludeTags *[]string    `json:"includeTags,omitempty"`
-	Location    *LocationDto `json:"location,omitempty"`
+	IncludeTags *[]string `json:"includeTags,omitempty"`
+
+	// Location Fetch the page as if from this country and with these preferred languages, for sites that change prices or content by region.
+	Location *LocationDto `json:"location,omitempty"`
 
 	// MaxAge Serve from cache if a capture of this URL is younger than this many milliseconds. Omit for the default window, two days for a page and one hour for a feed; 0 always fetches fresh. Capped at 7 days.
 	MaxAge *int `json:"maxAge,omitempty"`
@@ -3751,8 +3757,10 @@ type ScrapeOptionsDto struct {
 	IncludeLinks *bool `json:"includeLinks,omitempty"`
 
 	// IncludeTags CSS selectors to keep.
-	IncludeTags *[]string    `json:"includeTags,omitempty"`
-	Location    *LocationDto `json:"location,omitempty"`
+	IncludeTags *[]string `json:"includeTags,omitempty"`
+
+	// Location Fetch the page as if from this country and with these preferred languages, for sites that change prices or content by region.
+	Location *LocationDto `json:"location,omitempty"`
 
 	// MaxAge Serve a page from cache if younger than this many milliseconds.
 	MaxAge *int `json:"maxAge,omitempty"`
@@ -3832,7 +3840,9 @@ type ScrapeRequestDto struct {
 
 	// JSONOptions Schema and/or prompt for the `json` format. One is required when `json` is requested.
 	JSONOptions *JSONOptionsDto `json:"jsonOptions,omitempty"`
-	Location    *LocationDto    `json:"location,omitempty"`
+
+	// Location Fetch the page as if from this country and with these preferred languages, for sites that change prices or content by region.
+	Location *LocationDto `json:"location,omitempty"`
 
 	// MaxAge Serve from cache if a capture of this URL is younger than this many milliseconds. Omit for the default window, two days for a page and one hour for a feed; 0 always fetches fresh. Capped at 7 days.
 	MaxAge *float32 `json:"maxAge,omitempty"`
@@ -3979,7 +3989,9 @@ type SearchRequestDto struct {
 	// Query What to search the web for.
 	//
 	// Example: best open source vector databases
-	Query         string            `json:"query"`
+	Query string `json:"query"`
+
+	// ScrapeOptions How to scrape each result when scrapeResults is on. Same options as a single scrape.
 	ScrapeOptions *ScrapeOptionsDto `json:"scrapeOptions,omitempty"`
 
 	// ScrapeResults When true, each result also comes back with its page fetched and returned as clean data, at 1 additional credit per page scraped. Defaults to false, which returns just the ranked title, url and snippet for the flat search credit.
