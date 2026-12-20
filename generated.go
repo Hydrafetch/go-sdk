@@ -1611,6 +1611,9 @@ type BatchAcceptedDto struct {
 	// Example: ["htps//example.com"]
 	InvalidUrls *[]string `json:"invalidUrls,omitempty"`
 
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
+
 	// Status The job has been accepted.
 	//
 	// Example: queued
@@ -1706,6 +1709,9 @@ type BrandBatchDto struct {
 type BrandBatchResponseDto struct {
 	// Data One entry per requested domain, in the order you sent them. Null where unresolved.
 	Data *[]WebBrandDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // BrandColorDto defines model for BrandColorDto.
@@ -1795,6 +1801,9 @@ type BrandLinksDto struct {
 type BrandLogoResponseDto struct {
 	// Data Null when we hold no mark for the domain. A domain with no logo is free.
 	Data *LogoDescriptionDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // BrandNaicsDto defines model for BrandNaicsDto.
@@ -1849,11 +1858,17 @@ type BrandResolutionDto struct {
 type BrandResponseDto struct {
 	// Data Null when the domain could not be resolved at all. Unresolved domains are free.
 	Data *WebBrandDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // BrandSearchResponseDto defines model for BrandSearchResponseDto.
 type BrandSearchResponseDto struct {
 	Data WebBrandSearchDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // BrandSearchResultDto defines model for BrandSearchResultDto.
@@ -1894,6 +1909,9 @@ type CallAcceptedDto struct {
 	// JobID Example: 019f3c09-6fae-740f-9257-10c2b6af7f43
 	JobID string `json:"jobId"`
 
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
+
 	// Poll Poll this path until the status is completed or failed.
 	//
 	// Example: /v1/web/jobs/019f3c09-6fae-740f-9257-10c2b6af7f43
@@ -1927,6 +1945,9 @@ type CallJobStateDto struct {
 
 	// JobID Example: 019f3c09-6fae-740f-9257-10c2b6af7f43
 	JobID string `json:"jobId"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 
 	// Result When completed: exactly the body the call returns when it answers in time.
 	Result *map[string]interface{} `json:"result,omitempty"`
@@ -2095,12 +2116,18 @@ type CompanyResolveRequestDto struct {
 // CompanyResolveResponseDto defines model for CompanyResolveResponseDto.
 type CompanyResolveResponseDto struct {
 	Data CompanyResolveDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // CompanyResponseDto defines model for CompanyResponseDto.
 type CompanyResponseDto struct {
 	// Data Null when we could not find the company. A miss is free.
 	Data *CompanyDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // CompanySearchDataDto defines model for CompanySearchDataDto.
@@ -2185,6 +2212,9 @@ type CompanySearchRequestDtoEmployeeCountBuckets string
 // CompanySearchResponseDto defines model for CompanySearchResponseDto.
 type CompanySearchResponseDto struct {
 	Data CompanySearchDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // CrawlAcceptedDto defines model for CrawlAcceptedDto.
@@ -2193,6 +2223,9 @@ type CrawlAcceptedDto struct {
 	//
 	// Example: 019f3c09-6fae-740f-9257-10c2b6af7f43
 	CrawlID string `json:"crawlId"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 
 	// Status The job has been accepted.
 	//
@@ -2326,6 +2359,9 @@ type CrawlRequestDtoSitemap string
 // CrawlStatusEnvelopeDto defines model for CrawlStatusEnvelopeDto.
 type CrawlStatusEnvelopeDto struct {
 	Data CrawlStatusPageDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // CrawlStatusPageDto defines model for CrawlStatusPageDto.
@@ -2456,6 +2492,9 @@ type ExtractRequestDto struct {
 // ExtractResponseDto defines model for ExtractResponseDto.
 type ExtractResponseDto struct {
 	Data ExtractResultDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // ExtractResultDto defines model for ExtractResultDto.
@@ -2497,6 +2536,9 @@ type ImagesRequestDto struct {
 // ImagesResponseDto defines model for ImagesResponseDto.
 type ImagesResponseDto struct {
 	Data WebImagesDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // InvestedCompanyDto defines model for InvestedCompanyDto.
@@ -2601,6 +2643,9 @@ type InvestorPortfolioDataDto struct {
 type InvestorPortfolioResponseDto struct {
 	// Data Null when we hold no investor with this id. A miss is free.
 	Data *InvestorPortfolioDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // InvestorPortfolioSummaryDto defines model for InvestorPortfolioSummaryDto.
@@ -2628,6 +2673,9 @@ type InvestorPortfolioSummaryDto struct {
 type InvestorResponseDto struct {
 	// Data Null when we hold no investor with this id. A miss is free.
 	Data *InvestorDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // InvestorSearchDataDto defines model for InvestorSearchDataDto.
@@ -2713,6 +2761,9 @@ type InvestorSearchRequestDtoTypes string
 // InvestorSearchResponseDto defines model for InvestorSearchResponseDto.
 type InvestorSearchResponseDto struct {
 	Data InvestorSearchDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // JobsIndexChangePostingDto defines model for JobsIndexChangePostingDto.
@@ -2754,6 +2805,9 @@ type JobsIndexChangesRequestDto struct {
 // JobsIndexChangesResponseDto defines model for JobsIndexChangesResponseDto.
 type JobsIndexChangesResponseDto struct {
 	Data []JobsIndexCompanyChangesDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // JobsIndexCompanyChangesDto defines model for JobsIndexCompanyChangesDto.
@@ -2966,6 +3020,9 @@ type JobsIndexSearchRequestDtoMaxEducation string
 // JobsIndexSearchResponseDto defines model for JobsIndexSearchResponseDto.
 type JobsIndexSearchResponseDto struct {
 	Data []JobsIndexJobDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // JSONOptionsDto defines model for JsonOptionsDto.
@@ -3099,6 +3156,9 @@ type MapRequestDtoSitemap string
 // MapResponseDto defines model for MapResponseDto.
 type MapResponseDto struct {
 	Data MapResultDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // MapResultDto defines model for MapResultDto.
@@ -3150,6 +3210,9 @@ type MergedEntityDto struct {
 // MonitorCheckListDto defines model for MonitorCheckListDto.
 type MonitorCheckListDto struct {
 	Data []MonitorCheckSummaryDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // MonitorCheckSummaryDto defines model for MonitorCheckSummaryDto.
@@ -3177,6 +3240,14 @@ type MonitorCheckSummaryDtoStatus string
 
 // MonitorCheckSummaryDtoTrigger defines model for MonitorCheckSummaryDto.Trigger.
 type MonitorCheckSummaryDtoTrigger string
+
+// MonitorCheckSummaryEnvelopeDto defines model for MonitorCheckSummaryEnvelopeDto.
+type MonitorCheckSummaryEnvelopeDto struct {
+	Data MonitorCheckSummaryDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
+}
 
 // MonitorFieldChangeDto defines model for MonitorFieldChangeDto.
 type MonitorFieldChangeDto struct {
@@ -3553,6 +3624,9 @@ type NewsRequestDtoTimeRange string
 // NewsResponseDto defines model for NewsResponseDto.
 type NewsResponseDto struct {
 	Data NewsResultDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // NewsResultDto defines model for NewsResultDto.
@@ -3644,6 +3718,9 @@ type ResultFeedbackDtoReasons string
 // ResultFeedbackResponseDto defines model for ResultFeedbackResponseDto.
 type ResultFeedbackResponseDto struct {
 	Data ResultFeedbackDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // ScrapeFormatRequestDto defines model for ScrapeFormatRequestDto.
@@ -3894,6 +3971,9 @@ type ScrapeRequestDtoMethod string
 // ScrapeResponseDto defines model for ScrapeResponseDto.
 type ScrapeResponseDto struct {
 	Data WebScrapeDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // ScrapeStatusResponseDto defines model for ScrapeStatusResponseDto.
@@ -3903,6 +3983,9 @@ type ScrapeStatusResponseDto struct {
 
 	// Error Present when the job failed.
 	Error *string `json:"error,omitempty"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 
 	// Status Job state.
 	//
@@ -3962,6 +4045,9 @@ type ScreenshotRequestDtoViewport string
 // ScreenshotResponseDto defines model for ScreenshotResponseDto.
 type ScreenshotResponseDto struct {
 	Data WebScreenshotDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // SearchRequestDto defines model for SearchRequestDto.
@@ -4013,6 +4099,9 @@ type SearchRequestDtoTimeRange string
 // SearchResponseDto defines model for SearchResponseDto.
 type SearchResponseDto struct {
 	Data SearchResultDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // SearchResultDto defines model for SearchResultDto.
@@ -4374,6 +4463,9 @@ type StyleguideRadiusDto struct {
 type StyleguideResponseDto struct {
 	// Data Null when the domain could not be rendered. An unresolved domain is free.
 	Data *WebStyleguideDataDto `json:"data"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // StyleguideTabDto defines model for StyleguideTabDto.
@@ -4601,6 +4693,19 @@ type WebQualityDto struct {
 	//
 	// Example: 0.94
 	Confidence float32 `json:"confidence"`
+}
+
+// WebResponseMeta Every successful response carries this next to its data.
+type WebResponseMeta struct {
+	// CreditsUsed Credits this request charged. Work that runs on after the answer, such as a crawl or a call answered with 202, is charged when it finishes, and its result carries its own meta.
+	//
+	// Example: 1
+	CreditsUsed int `json:"creditsUsed"`
+
+	// RequestID The id of this request, the same as the X-Request-Id header. Quote it when contacting support.
+	//
+	// Example: 019e8a3c-9f0b-7c12-88ab-1d2e3f4a5b6c
+	RequestID string `json:"requestId"`
 }
 
 // WebScrapeDataDto defines model for WebScrapeDataDto.
@@ -4925,6 +5030,9 @@ type WebUsageDtoFreshness string
 // WebhookDeliveriesResponseDto defines model for WebhookDeliveriesResponseDto.
 type WebhookDeliveriesResponseDto struct {
 	Deliveries []WebhookDeliveryDto `json:"deliveries"`
+
+	// Meta Every successful response carries this next to its data.
+	Meta WebResponseMeta `json:"meta"`
 }
 
 // WebhookDeliveryDto defines model for WebhookDeliveryDto.
