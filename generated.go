@@ -3321,7 +3321,7 @@ type MonitorSearchTargetDto struct {
 
 	// Query What to search the web for.
 	//
-	// Example: best open source vector databases
+	// Example: rate limit an http api in go
 	Query string `json:"query"`
 
 	// TimeRange Restrict results to a recency window relative to now.
@@ -3371,7 +3371,7 @@ type MonitorSearchTargetResponseDto struct {
 
 	// Query What to search the web for.
 	//
-	// Example: best open source vector databases
+	// Example: rate limit an http api in go
 	Query string `json:"query"`
 
 	// TimeRange Restrict results to a recency window relative to now.
@@ -3988,7 +3988,7 @@ type SearchRequestDto struct {
 
 	// Query What to search the web for.
 	//
-	// Example: best open source vector databases
+	// Example: rate limit an http api in go
 	Query string `json:"query"`
 
 	// ScrapeOptions How to scrape each result when scrapeResults is on. Same options as a single scrape.
@@ -4019,7 +4019,7 @@ type SearchResponseDto struct {
 type SearchResultDto struct {
 	// Query The query you searched.
 	//
-	// Example: best open source vector databases
+	// Example: rate limit an http api in go
 	Query string `json:"query"`
 
 	// Results The ranked results.
@@ -4041,6 +4041,11 @@ type SearchResultItemDto struct {
 	// Data The scraped page for this result, or null when scraping is off or unavailable.
 	Data *WebScrapeDataDto `json:"data"`
 
+	// PublishedAt When the page was published, as the search engine dated it: exact when it gives a date, otherwise worked out from a stated age such as 2 days ago. Null when the engine gives no date.
+	//
+	// Example: 2026-11-02T00:00:00.000Z
+	PublishedAt *string `json:"publishedAt"`
+
 	// Rank The result's position in the ranked list.
 	//
 	// Example: 1
@@ -4048,17 +4053,17 @@ type SearchResultItemDto struct {
 
 	// Snippet A short snippet describing the result.
 	//
-	// Example: A rundown of the leading open source vector databases and how they compare.
+	// Example: A token bucket per client in front of your handlers, with the standard library only.
 	Snippet string `json:"snippet"`
 
 	// Title The result title.
 	//
-	// Example: Best open source vector databases
+	// Example: How to Rate Limit HTTP Requests in Go
 	Title string `json:"title"`
 
 	// URL The result URL.
 	//
-	// Example: https://example.com/vector-databases
+	// Example: https://example.com/blog/rate-limit-http-requests-go
 	URL string `json:"url"`
 }
 
