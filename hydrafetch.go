@@ -342,17 +342,6 @@ func (c *Client) Scrape(ctx context.Context, rawURL string, opts *ScrapeOptions)
 	return &out, nil
 }
 
-func (c *Client) Markdown(ctx context.Context, rawURL string) (string, error) {
-	page, err := c.Scrape(ctx, rawURL, &ScrapeOptions{Formats: []Format{FormatMarkdown}})
-	if err != nil {
-		return "", err
-	}
-	if page.Markdown == nil {
-		return "", nil
-	}
-	return *page.Markdown, nil
-}
-
 func (c *Client) Map(ctx context.Context, rawURL string, opts *MapOptions) (*MapResult, error) {
 	body := map[string]any{"url": rawURL}
 	if opts != nil {

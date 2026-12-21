@@ -78,7 +78,7 @@ for _, img := range *page.Images {
 }
 ```
 
-Only the formats you request are populated. `hf.Markdown(ctx, url)` returns the string directly.
+Only the formats you request are populated.
 
 ## Structured extraction
 
@@ -427,7 +427,6 @@ hf, err := hydrafetch.New("hf_...",
 | Method | Returns | Credits |
 | --- | --- | --- |
 | `Scrape(ctx, url, *ScrapeOptions)` | `*ScrapeResult` | 1 |
-| `Markdown(ctx, url)` | `string` | 1 |
 | `Map(ctx, url, *MapOptions)` | `*MapResult` | 1 |
 | `Search(ctx, query, *SearchOptions)` | `*SearchResult` | 1 + 1 per scraped result |
 | `News(ctx, query, *NewsOptions)` | `*NewsResult` | 1 + 1 per article read; free when empty |
