@@ -69,6 +69,14 @@ Options that default to on (`OnlyMainContent`, `BlockAds`, `RemoveBase64Images`,
 | `FormatSummary` | `Summary` | a short summary |
 | `FormatJSON` | `JSON` | schema-shaped JSON |
 | `FormatBrand` | — | the site's brand record |
+| `FormatImages` | `Images` | every image on the page, with `Src`, `Alt`, `Width` and `Height` |
+
+```go
+page, _ := hf.Scrape(ctx, "https://example.com", &hydrafetch.ScrapeOptions{Formats: []hydrafetch.Format{hydrafetch.FormatImages}})
+for _, img := range *page.Images {
+	fmt.Println(img.Src, img.Alt)
+}
+```
 
 Only the formats you request are populated. `hf.Markdown(ctx, url)` returns the string directly.
 
@@ -332,11 +340,15 @@ A page read costs 1 credit, a site costs 1 per check plus 1 per new page read, a
 ## Brand data
 
 ```go
-hf.Brand(ctx, "stripe.com")                                              // logos, colours, fonts, socials
-hf.Logo(ctx, "stripe.com", &hydrafetch.LogoOptions{Theme: "dark"})       // one asset
-hf.Styleguide(ctx, "stripe.com")                                         // computed design system
-hf.Styleguide(ctx, "https://stripe.com/pricing")                         // one page
+hf.Brand(ctx, "stripe.com") // logos, colours, fonts, socials
+
+brand, err := hf.Brand(ctx, "stripe.com", hydrafetch.BrandOptions{
+	Include: []hydrafetch.BrandInclude{hydrafetch.BrandIncludeStyleguide}, // adds the site's design system
+})
+// brand.Styleguide is set only when you ask for it
 ```
+
+`BrandOptions.MaxAge` (milliseconds, a `*int`) bounds how old a stored design system may be; `0` reads the site fresh.
 
 For logos in a browser use [`@hydrafetch/client-sdk`](https://github.com/Hydrafetch/client-sdk) with a publishable key. Those bill against logo pulls rather than credits.
 
@@ -428,11 +440,8 @@ hf, err := hydrafetch.New("hf_...",
 | `GetInvestor(ctx, id)` | `*InvestorData`, or nil when not found | 1 per investor found |
 | `InvestorPortfolio(ctx, id, *InvestorPortfolioOptions)` | `*InvestorPortfolioPage` (`Companies`, `NextCursor`, `Total`), or nil when not found | 1 per 10 companies |
 | `Extract(ctx, urls, *ExtractOptions)` | `*ExtractResult` | 5 per URL |
-| `Brand(ctx, domain)` | `*BrandResult`, nil when the domain cannot be resolved | 5 |
-| `Logo(ctx, domain, *LogoOptions)` | `*LogoResult`, or nil | 1 |
-| `Styleguide(ctx, domainOrURL, opts...)` | `*StyleguideResult`, or nil | 10 |
+| `Brand(ctx, domain, opts ...BrandOptions)` | `*BrandResult`, nil when the domain cannot be resolved | 5, or 15 with the styleguide |
 | `Screenshot(ctx, url, *ScreenshotOptions)` | `*ScreenshotResult` | 5 |
-| `Images(ctx, url)` | `*ImagesResult` | 1 |
 | `Crawl(ctx, url, *CrawlOptions, *WaitOptions)` | `*Job` | 1 per page |
 | `Batch(ctx, urls, *BatchOptions, *WaitOptions)` | `*Job` | 1 per page |
 | `StartCrawl`, `StartBatch` | `string` | 1 per page |

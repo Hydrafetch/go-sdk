@@ -535,46 +535,18 @@ func (c *Client) InvestorPortfolio(ctx context.Context, id string, opts *Investo
 	return out, nil
 }
 
-func (c *Client) Brand(ctx context.Context, domain string) (*BrandResult, error) {
-	var out *BrandResult
-	if err := c.do(ctx, http.MethodGet, "/v1/web/brand", nil, url.Values{"domain": {domain}}, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *Client) Logo(ctx context.Context, domain string, opts *LogoOptions) (*LogoResult, error) {
+func (c *Client) Brand(ctx context.Context, domain string, opts ...BrandOptions) (*BrandResult, error) {
 	q := url.Values{"domain": {domain}}
-	if opts != nil {
-		if opts.Theme != "" {
-			q.Set("theme", opts.Theme)
-		}
-		if opts.Type != "" {
-			q.Set("type", opts.Type)
-		}
-	}
-	var out *LogoResult
-	if err := c.do(ctx, http.MethodGet, "/v1/web/brand/logo", nil, q, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *Client) Styleguide(ctx context.Context, domainOrURL string, opts ...StyleguideOptions) (*StyleguideResult, error) {
-	q := url.Values{}
-	lower := strings.ToLower(domainOrURL)
-	if strings.HasPrefix(lower, "http://") || strings.HasPrefix(lower, "https://") {
-		q.Set("url", domainOrURL)
-	} else {
-		q.Set("domain", domainOrURL)
-	}
 	for _, o := range opts {
+		for _, inc := range o.Include {
+			q.Add("include", string(inc))
+		}
 		if o.MaxAge != nil {
 			q.Set("maxAge", strconv.Itoa(*o.MaxAge))
 		}
 	}
-	var out *StyleguideResult
-	if err := c.do(ctx, http.MethodGet, "/v1/web/styleguide", nil, q, &out); err != nil {
+	var out *BrandResult
+	if err := c.do(ctx, http.MethodGet, "/v1/web/brand", nil, q, &out); err != nil {
 		return nil, err
 	}
 	return out, nil
@@ -592,14 +564,6 @@ func (c *Client) Screenshot(ctx context.Context, rawURL string, opts *Screenshot
 	}
 	var out ScreenshotResult
 	if err := c.do(ctx, http.MethodPost, "/v1/web/screenshot", body, nil, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-func (c *Client) Images(ctx context.Context, rawURL string) (*ImagesResult, error) {
-	var out ImagesResult
-	if err := c.do(ctx, http.MethodPost, "/v1/web/images", map[string]any{"url": rawURL}, nil, &out); err != nil {
 		return nil, err
 	}
 	return &out, nil

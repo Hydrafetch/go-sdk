@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -163,36 +164,39 @@ func TestADefaultTrueOptionCanBeTurnedOff(t *testing.T) {
 	}
 }
 
-func TestGETEndpointsUseQueryParameters(t *testing.T) {
+func TestBrandSendsIncludeAndMaxAge(t *testing.T) {
 	c, cap := newServer(t, func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 200, `{"success":true,"data":{}}`)
 	})
-	if _, err := c.Logo(context.Background(), "stripe.com", &LogoOptions{Theme: "dark"}); err != nil {
-		t.Fatalf("Logo: %v", err)
+	if _, err := c.Brand(context.Background(), "stripe.com"); err != nil {
+		t.Fatalf("Brand: %v", err)
 	}
-	q := cap.requests[0].URL.Query()
-	if q.Get("domain") != "stripe.com" || q.Get("theme") != "dark" {
-		t.Errorf("query = %v", q)
+	fresh := 0
+	if _, err := c.Brand(context.Background(), "stripe.com", BrandOptions{Include: []BrandInclude{BrandIncludeStyleguide}, MaxAge: &fresh}); err != nil {
+		t.Fatalf("Brand: %v", err)
+	}
+	if q := cap.requests[0].URL.Query(); q.Get("domain") != "stripe.com" || q.Has("include") || q.Has("maxAge") {
+		t.Errorf("plain query = %v", q)
+	}
+	q := cap.requests[1].URL.Query()
+	if q.Get("domain") != "stripe.com" || q.Get("include") != "styleguide" || q.Get("maxAge") != "0" {
+		t.Errorf("styleguide query = %v", q)
 	}
 }
 
-func TestStyleguideReadsADomainOrOnePage(t *testing.T) {
+func TestScrapeAcceptsTheImagesFormat(t *testing.T) {
 	c, cap := newServer(t, func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, 200, `{"success":true,"data":{}}`)
+		writeJSON(w, 200, `{"success":true,"data":{"images":[{"src":"https://a.example/x.png","alt":"x","width":10,"height":20}]}}`)
 	})
-	if _, err := c.Styleguide(context.Background(), "stripe.com"); err != nil {
-		t.Fatalf("Styleguide: %v", err)
+	page, err := c.Scrape(context.Background(), "https://a.example", &ScrapeOptions{Formats: []Format{FormatImages}})
+	if err != nil {
+		t.Fatalf("Scrape: %v", err)
 	}
-	fresh := 0
-	if _, err := c.Styleguide(context.Background(), "https://stripe.com/pricing", StyleguideOptions{MaxAge: &fresh}); err != nil {
-		t.Fatalf("Styleguide: %v", err)
+	if got := cap.bodies[0]["formats"]; !reflect.DeepEqual(got, []any{"images"}) {
+		t.Errorf("formats = %v", got)
 	}
-	if q := cap.requests[0].URL.Query(); q.Get("domain") != "stripe.com" {
-		t.Errorf("domain query = %v", q)
-	}
-	q := cap.requests[1].URL.Query()
-	if q.Get("url") != "https://stripe.com/pricing" || q.Get("maxAge") != "0" || q.Has("domain") {
-		t.Errorf("page query = %v", q)
+	if page.Images == nil || len(*page.Images) != 1 || (*page.Images)[0].Src != "https://a.example/x.png" {
+		t.Errorf("images = %+v", page.Images)
 	}
 }
 

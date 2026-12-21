@@ -11,6 +11,7 @@ const (
 	FormatSummary    Format = "summary"
 	FormatJSON       Format = "json"
 	FormatBrand      Format = "brand"
+	FormatImages     Format = "images"
 )
 
 type ScrapeOptions struct {
@@ -95,13 +96,13 @@ type BatchOptions struct {
 	ScrapeOptions *ScrapeOptions `json:"scrapeOptions,omitempty"`
 }
 
-type LogoOptions struct {
-	Theme string
-	Type  string
-}
+type BrandInclude = BrandGetParamsInclude
 
-type StyleguideOptions struct {
-	MaxAge *int
+const BrandIncludeStyleguide = BrandGetParamsIncludeStyleguide
+
+type BrandOptions struct {
+	Include []BrandInclude
+	MaxAge  *int
 }
 
 type ScreenshotOptions struct {
@@ -249,15 +250,9 @@ func (j *CrawlStatusPageDto) Done() bool {
 
 type BrandResult = WebBrandDataDto
 
-type LogoResult = LogoDescriptionDto
-
-type StyleguideResult = WebStyleguideDataDto
-
 type ScreenshotResult = WebScreenshotDataDto
 
 type PageImage = WebImageDto
-
-type ImagesResult = WebImagesDataDto
 
 type Rating = ResultFeedbackDataDtoRating
 

@@ -129,6 +129,42 @@ func (e BrandFontDtoRole) Valid() bool {
 	}
 }
 
+// Defines values for BrandIndustryDtoLevel.
+const (
+	BrandIndustryDtoLevelIndustryGroup    BrandIndustryDtoLevel = "industry_group"
+	BrandIndustryDtoLevelNationalIndustry BrandIndustryDtoLevel = "national_industry"
+	BrandIndustryDtoLevelSector           BrandIndustryDtoLevel = "sector"
+)
+
+// Valid indicates whether the value is a known member of the BrandIndustryDtoLevel enum.
+func (e BrandIndustryDtoLevel) Valid() bool {
+	switch e {
+	case BrandIndustryDtoLevelIndustryGroup:
+		return true
+	case BrandIndustryDtoLevelNationalIndustry:
+		return true
+	case BrandIndustryDtoLevelSector:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrandIndustryDtoStandard.
+const (
+	BrandIndustryDtoStandardNaics BrandIndustryDtoStandard = "naics"
+)
+
+// Valid indicates whether the value is a known member of the BrandIndustryDtoStandard enum.
+func (e BrandIndustryDtoStandard) Valid() bool {
+	switch e {
+	case BrandIndustryDtoStandardNaics:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BrandNaicsDtoLevel.
 const (
 	BrandNaicsDtoLevelIndustryGroup    BrandNaicsDtoLevel = "industry_group"
@@ -528,27 +564,6 @@ func (e JobsIndexSearchRequestDtoMaxEducation) Valid() bool {
 	case JobsIndexSearchRequestDtoMaxEducationNone:
 		return true
 	case JobsIndexSearchRequestDtoMaxEducationPhd:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for LogoDescriptionDtoVariant.
-const (
-	LogoDescriptionDtoVariantDark  LogoDescriptionDtoVariant = "dark"
-	LogoDescriptionDtoVariantLight LogoDescriptionDtoVariant = "light"
-	LogoDescriptionDtoVariantMono  LogoDescriptionDtoVariant = "mono"
-)
-
-// Valid indicates whether the value is a known member of the LogoDescriptionDtoVariant enum.
-func (e LogoDescriptionDtoVariant) Valid() bool {
-	switch e {
-	case LogoDescriptionDtoVariantDark:
-		return true
-	case LogoDescriptionDtoVariantLight:
-		return true
-	case LogoDescriptionDtoVariantMono:
 		return true
 	default:
 		return false
@@ -999,24 +1014,6 @@ func (e ResultFeedbackDtoReasons) Valid() bool {
 	}
 }
 
-// Defines values for ScrapeFormatRequestDtoMethod.
-const (
-	ScrapeFormatRequestDtoMethodGET  ScrapeFormatRequestDtoMethod = "GET"
-	ScrapeFormatRequestDtoMethodPOST ScrapeFormatRequestDtoMethod = "POST"
-)
-
-// Valid indicates whether the value is a known member of the ScrapeFormatRequestDtoMethod enum.
-func (e ScrapeFormatRequestDtoMethod) Valid() bool {
-	switch e {
-	case ScrapeFormatRequestDtoMethodGET:
-		return true
-	case ScrapeFormatRequestDtoMethodPOST:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ScrapeOptionsDtoFormats.
 const (
 	ScrapeOptionsDtoFormatsHTML       ScrapeOptionsDtoFormats = "html"
@@ -1048,6 +1045,7 @@ func (e ScrapeOptionsDtoFormats) Valid() bool {
 const (
 	ScrapeRequestDtoFormatsBrand      ScrapeRequestDtoFormats = "brand"
 	ScrapeRequestDtoFormatsHTML       ScrapeRequestDtoFormats = "html"
+	ScrapeRequestDtoFormatsImages     ScrapeRequestDtoFormats = "images"
 	ScrapeRequestDtoFormatsJSON       ScrapeRequestDtoFormats = "json"
 	ScrapeRequestDtoFormatsLinks      ScrapeRequestDtoFormats = "links"
 	ScrapeRequestDtoFormatsMarkdown   ScrapeRequestDtoFormats = "markdown"
@@ -1062,6 +1060,8 @@ func (e ScrapeRequestDtoFormats) Valid() bool {
 	case ScrapeRequestDtoFormatsBrand:
 		return true
 	case ScrapeRequestDtoFormatsHTML:
+		return true
+	case ScrapeRequestDtoFormatsImages:
 		return true
 	case ScrapeRequestDtoFormatsJSON:
 		return true
@@ -1500,39 +1500,15 @@ func (e WebhookDtoEvents) Valid() bool {
 	}
 }
 
-// Defines values for BrandLogoParamsTheme.
+// Defines values for BrandGetParamsInclude.
 const (
-	BrandLogoParamsThemeAuto  BrandLogoParamsTheme = "auto"
-	BrandLogoParamsThemeDark  BrandLogoParamsTheme = "dark"
-	BrandLogoParamsThemeLight BrandLogoParamsTheme = "light"
+	BrandGetParamsIncludeStyleguide BrandGetParamsInclude = "styleguide"
 )
 
-// Valid indicates whether the value is a known member of the BrandLogoParamsTheme enum.
-func (e BrandLogoParamsTheme) Valid() bool {
+// Valid indicates whether the value is a known member of the BrandGetParamsInclude enum.
+func (e BrandGetParamsInclude) Valid() bool {
 	switch e {
-	case BrandLogoParamsThemeAuto:
-		return true
-	case BrandLogoParamsThemeDark:
-		return true
-	case BrandLogoParamsThemeLight:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for BrandLogoParamsType.
-const (
-	BrandLogoParamsTypeIcon     BrandLogoParamsType = "icon"
-	BrandLogoParamsTypeWordmark BrandLogoParamsType = "wordmark"
-)
-
-// Valid indicates whether the value is a known member of the BrandLogoParamsType enum.
-func (e BrandLogoParamsType) Valid() bool {
-	switch e {
-	case BrandLogoParamsTypeIcon:
-		return true
-	case BrandLogoParamsTypeWordmark:
+	case BrandGetParamsIncludeStyleguide:
 		return true
 	default:
 		return false
@@ -1670,11 +1646,13 @@ type BrandAssetDto struct {
 	// Format Example: svg
 	Format string `json:"format"`
 
+	// Height Example: 180
+	Height *int `json:"height"`
+
 	// Kind What kind of mark this is.
 	//
 	// Example: symbol
-	Kind       BrandAssetDtoKind   `json:"kind"`
-	Resolution *BrandResolutionDto `json:"resolution"`
+	Kind BrandAssetDtoKind `json:"kind"`
 
 	// URL Public and immutable, so it can be embedded anywhere.
 	//
@@ -1685,6 +1663,11 @@ type BrandAssetDto struct {
 	//
 	// Example: light
 	Variant BrandAssetDtoVariant `json:"variant"`
+
+	// Width Pixels; null for a vector with no intrinsic size.
+	//
+	// Example: 180
+	Width *int `json:"width"`
 }
 
 // BrandAssetDtoKind What kind of mark this is.
@@ -1773,6 +1756,41 @@ type BrandFontDto struct {
 // Example: body
 type BrandFontDtoRole string
 
+// BrandIndustryDto defines model for BrandIndustryDto.
+type BrandIndustryDto struct {
+	// Code Example: 5223
+	Code string `json:"code"`
+
+	// Confidence How much evidence the classification found, not a model's self-report.
+	//
+	// Example: 0.8
+	Confidence float32 `json:"confidence"`
+
+	// Level How specific the answer is. `industry_group` is the 4-digit level, `national_industry` the 6-digit one.
+	//
+	// Example: industry_group
+	Level  BrandIndustryDtoLevel `json:"level"`
+	Sector BrandNaicsSectorDto   `json:"sector"`
+
+	// Standard The classification the code belongs to.
+	//
+	// Example: naics
+	Standard BrandIndustryDtoStandard `json:"standard"`
+
+	// Title Example: Activities Related to Credit Intermediation
+	Title string `json:"title"`
+}
+
+// BrandIndustryDtoLevel How specific the answer is. `industry_group` is the 4-digit level, `national_industry` the 6-digit one.
+//
+// Example: industry_group
+type BrandIndustryDtoLevel string
+
+// BrandIndustryDtoStandard The classification the code belongs to.
+//
+// Example: naics
+type BrandIndustryDtoStandard string
+
 // BrandLinksDto defines model for BrandLinksDto.
 type BrandLinksDto struct {
 	// Blog Example: https://stripe.com/blog
@@ -1795,15 +1813,6 @@ type BrandLinksDto struct {
 
 	// Terms Example: https://stripe.com/legal
 	Terms *string `json:"terms,omitempty"`
-}
-
-// BrandLogoResponseDto defines model for BrandLogoResponseDto.
-type BrandLogoResponseDto struct {
-	// Data Null when we hold no mark for the domain. A domain with no logo is free.
-	Data *LogoDescriptionDto `json:"data"`
-
-	// Meta Every successful response carries this next to its data.
-	Meta WebResponseMeta `json:"meta"`
 }
 
 // BrandNaicsDto defines model for BrandNaicsDto.
@@ -1838,20 +1847,6 @@ type BrandNaicsSectorDto struct {
 
 	// Title Example: Finance and Insurance
 	Title string `json:"title"`
-}
-
-// BrandResolutionDto defines model for BrandResolutionDto.
-type BrandResolutionDto struct {
-	// AspectRatio Width over height — what a caller reserves layout space with.
-	//
-	// Example: 1
-	AspectRatio float32 `json:"aspectRatio"`
-
-	// Height Example: 180
-	Height int `json:"height"`
-
-	// Width Example: 180
-	Width int `json:"width"`
 }
 
 // BrandResponseDto defines model for BrandResponseDto.
@@ -2542,25 +2537,6 @@ type FieldProvenanceDto struct {
 	Evidence string `json:"evidence"`
 }
 
-// ImagesRequestDto defines model for ImagesRequestDto.
-type ImagesRequestDto struct {
-	// MaxAge Serve from cache if a capture of this URL is younger than this many milliseconds. Omit for the default window; 0 always fetches fresh. Capped at 7 days.
-	MaxAge *int `json:"maxAge,omitempty"`
-
-	// URL The URL to harvest images from. Must be http(s).
-	//
-	// Example: https://example.com
-	URL string `json:"url"`
-}
-
-// ImagesResponseDto defines model for ImagesResponseDto.
-type ImagesResponseDto struct {
-	Data WebImagesDataDto `json:"data"`
-
-	// Meta Every successful response carries this next to its data.
-	Meta WebResponseMeta `json:"meta"`
-}
-
 // InvestedCompanyDto defines model for InvestedCompanyDto.
 type InvestedCompanyDto struct {
 	// Domain Example: stripe.com
@@ -3108,41 +3084,6 @@ type LocationDto struct {
 	// Example: ["en-US","en"]
 	Languages *[]string `json:"languages,omitempty"`
 }
-
-// LogoDescriptionDto defines model for LogoDescriptionDto.
-type LogoDescriptionDto struct {
-	// Blurhash Example: LmGk_aoh4sWHohWEWDt506WD?Sod
-	Blurhash *string `json:"blurhash"`
-
-	// Domain Example: stripe.com
-	Domain string `json:"domain"`
-
-	// DominantColor Example: #543cfc
-	DominantColor *string `json:"dominantColor"`
-
-	// Format Example: webp
-	Format string `json:"format"`
-
-	// Height Example: 180
-	Height *int `json:"height"`
-
-	// Kind Example: symbol
-	Kind string `json:"kind"`
-
-	// URL Public and immutable, so it can be embedded anywhere.
-	//
-	// Example: https://media.hydrafetch.com/brand/fe/fe927b2695157fca9fb3.webp
-	URL string `json:"url"`
-
-	// Variant Example: light
-	Variant LogoDescriptionDtoVariant `json:"variant"`
-
-	// Width Example: 180
-	Width *int `json:"width"`
-}
-
-// LogoDescriptionDtoVariant Example: light
-type LogoDescriptionDtoVariant string
 
 // MapRequestDto defines model for MapRequestDto.
 type MapRequestDto struct {
@@ -3826,91 +3767,6 @@ type ResultFeedbackResponseDto struct {
 	Meta WebResponseMeta `json:"meta"`
 }
 
-// ScrapeFormatRequestDto defines model for ScrapeFormatRequestDto.
-type ScrapeFormatRequestDto struct {
-	// Async Return a job id immediately instead of waiting for the result. Poll GET /v1/web/scrape/{id}. Opt in only: a synchronous call never degrades to a job id on its own, so you get a page or an error, not two response shapes.
-	Async *bool `json:"async,omitempty"`
-
-	// BlockAds Remove ads and tracking elements. Default true.
-	BlockAds *bool `json:"blockAds,omitempty"`
-
-	// Body Request body, sent verbatim. Only used when `method` is POST. Set the content type yourself via `headers`; nothing is assumed about the format.
-	//
-	// Example: {"limit":25,"offset":0}
-	Body *string `json:"body,omitempty"`
-
-	// CacheOnly Only serve from cache. If there is no fresh cached copy, return 404 instead of fetching.
-	CacheOnly *bool `json:"cacheOnly,omitempty"`
-
-	// DismissCookies Remove cookie and consent banners. Default true. Set false to keep them; a banner the site adds with scripts after load is kept only when the page is rendered.
-	DismissCookies *bool `json:"dismissCookies,omitempty"`
-
-	// DismissPopups Close newsletter and promotion popups when the page is rendered. Default true. Set false to keep them.
-	DismissPopups *bool `json:"dismissPopups,omitempty"`
-
-	// ExcludeTags CSS selectors to strip before extraction.
-	//
-	// Example: [".ad","#comments"]
-	ExcludeTags *[]string `json:"excludeTags,omitempty"`
-
-	// Headers Extra request headers to send when fetching the page.
-	Headers *map[string]string `json:"headers,omitempty"`
-
-	// IncludeLinks Keep inline links in the markdown. By default links are kept wherever the page text carries them. Set true to keep them on every page, or false for the densest prose.
-	IncludeLinks *bool `json:"includeLinks,omitempty"`
-
-	// IncludeTags CSS selectors to keep. When set, only matching elements are considered.
-	//
-	// Example: ["article","main"]
-	IncludeTags *[]string `json:"includeTags,omitempty"`
-
-	// Location Fetch the page as if from this country and with these preferred languages, for sites that change prices or content by region.
-	Location *LocationDto `json:"location,omitempty"`
-
-	// MaxAge Serve from cache if a capture of this URL is younger than this many milliseconds. Omit for the default window, two days for a page and one hour for a feed; 0 always fetches fresh. Capped at 7 days.
-	MaxAge *int `json:"maxAge,omitempty"`
-
-	// Method HTTP method to fetch the URL with. Use POST for endpoints that only answer a POST, such as JSON and GraphQL APIs. Defaults to GET.
-	Method *ScrapeFormatRequestDtoMethod `json:"method,omitempty"`
-
-	// Mobile Render the page as a phone would see it: a phone-sized screen, touch and a mobile browser identity. Use it for sites that serve different content to phones.
-	Mobile *bool `json:"mobile,omitempty"`
-
-	// OnlyMainContent Return only the main content, dropping nav/boilerplate. Default true.
-	OnlyMainContent *bool `json:"onlyMainContent,omitempty"`
-
-	// PreferStructure Preserve document structure (headings, lists, tables) over prose density — good for marketing and service pages. Default off.
-	PreferStructure *bool `json:"preferStructure,omitempty"`
-
-	// RemoveBase64Images Strip inline base64 images from the output. Default true.
-	RemoveBase64Images *bool `json:"removeBase64Images,omitempty"`
-
-	// Render Always read the page in a browser, as a visitor sees it once its scripts have run. Default false: the page is read in a browser only when its HTML is not enough. Combine with dismissCookies and dismissPopups set to false to keep what scripts add after load.
-	Render *bool `json:"render,omitempty"`
-
-	// StoreInCache Persist the capture for later re-extraction. Default true.
-	StoreInCache *bool `json:"storeInCache,omitempty"`
-
-	// Timeout Overall time budget for the request, in milliseconds.
-	Timeout *int `json:"timeout,omitempty"`
-
-	// URL The URL to scrape. Must be http(s); a bare domain such as example.com is read over https.
-	//
-	// Example: https://example.com
-	URL string `json:"url"`
-
-	// WaitFor Extra milliseconds to let the page settle before capture.
-	WaitFor *int `json:"waitFor,omitempty"`
-
-	// WaitForSelector A CSS selector to wait for before capture. The page is rendered in a browser and read once an element matching it exists, or when the time budget runs out, in which case the result says the element never appeared.
-	//
-	// Example: .price
-	WaitForSelector *string `json:"waitForSelector,omitempty"`
-}
-
-// ScrapeFormatRequestDtoMethod HTTP method to fetch the URL with. Use POST for endpoints that only answer a POST, such as JSON and GraphQL APIs. Defaults to GET.
-type ScrapeFormatRequestDtoMethod string
-
 // ScrapeOptionsDto defines model for ScrapeOptionsDto.
 type ScrapeOptionsDto struct {
 	// BlockAds Remove ads and tracking elements. Default true.
@@ -4032,7 +3888,7 @@ type ScrapeRequestDto struct {
 	// Example: [".ad","#comments"]
 	ExcludeTags *[]string `json:"excludeTags,omitempty"`
 
-	// Formats What to return. Omit for Markdown only. `structured` is the page's own data (no LLM, cheapest); `summary` and `json` are LLM-backed and cost more.
+	// Formats What to return. Omit for Markdown only. `structured` is the page's own data (no LLM, cheapest); `images` lists the page's images with alt text and size at no extra cost; `summary` and `json` are LLM-backed and cost more.
 	//
 	// Example: ["markdown"]
 	Formats *[]ScrapeRequestDtoFormats `json:"formats,omitempty"`
@@ -4596,15 +4452,6 @@ type StyleguideRadiusDto struct {
 	Default *string `json:"default,omitempty"`
 }
 
-// StyleguideResponseDto defines model for StyleguideResponseDto.
-type StyleguideResponseDto struct {
-	// Data Null when the domain could not be rendered. An unresolved domain is free.
-	Data *WebStyleguideDataDto `json:"data"`
-
-	// Meta Every successful response carries this next to its data.
-	Meta WebResponseMeta `json:"meta"`
-}
-
 // StyleguideTabDto defines model for StyleguideTabDto.
 type StyleguideTabDto struct {
 	// Background Example: #f9fafc
@@ -4684,6 +4531,9 @@ type WebBrandDataDto struct {
 	// Example: 2010
 	FoundedYear *float32 `json:"foundedYear,omitempty"`
 
+	// Industry Industry, as a real NAICS code rather than a phrase nobody can group on.
+	Industry *BrandIndustryDto `json:"industry,omitempty"`
+
 	// LegalName Example: Stripe, Inc.
 	LegalName *string       `json:"legalName,omitempty"`
 	Links     BrandLinksDto `json:"links"`
@@ -4692,9 +4542,6 @@ type WebBrandDataDto struct {
 	//
 	// Example: Stripe powers online and in-person payment processing for businesses of all sizes.
 	MetaDescription *string `json:"metaDescription,omitempty"`
-
-	// Naics Industry, as a real NAICS code rather than a phrase nobody can group on.
-	Naics *BrandNaicsDto `json:"naics,omitempty"`
 
 	// Name Example: Stripe
 	Name *string `json:"name"`
@@ -4717,6 +4564,9 @@ type WebBrandDataDto struct {
 	//
 	// Example: {"colors":{"confidence":0.9,"source":"harvested"},"name":{"confidence":1,"source":"declared"}}
 	Sources map[string]BrandFieldProvenanceDto `json:"sources"`
+
+	// Styleguide The design system, present when you ask for it with `include=styleguide`. Null when the site could not be read.
+	Styleguide *WebStyleguideDataDto `json:"styleguide,omitempty"`
 
 	// Tagline Example: Financial infrastructure to grow your revenue.
 	Tagline *string `json:"tagline"`
@@ -4795,22 +4645,6 @@ type WebImageDto struct {
 	Width *int `json:"width"`
 }
 
-// WebImagesDataDto defines model for WebImagesDataDto.
-type WebImagesDataDto struct {
-	// FinalURL The final URL after any redirects.
-	//
-	// Example: https://example.com/
-	FinalURL string `json:"finalUrl"`
-
-	// Images Every image found on the page, with its metadata.
-	Images []WebImageDto `json:"images"`
-
-	// URL The URL you requested.
-	//
-	// Example: https://example.com
-	URL string `json:"url"`
-}
-
 // WebLinksDto defines model for WebLinksDto.
 type WebLinksDto struct {
 	// External Links pointing to other sites.
@@ -4875,6 +4709,9 @@ type WebScrapeDataDto struct {
 	// Example: <h1>Example Domain</h1>
 	// <p>This domain is for use in documentation examples without needing permission.</p>
 	HTML *string `json:"html,omitempty"`
+
+	// Images Returned when `images` is requested: every image on the page, with its metadata.
+	Images *[]WebImageDto `json:"images,omitempty"`
 
 	// JSON Schema-shaped JSON. Returned when `json` is requested (LLM-backed).
 	//
@@ -5124,13 +4961,8 @@ type WebStyleguideDataDto struct {
 	// Mode Whether the page as first loaded is light or dark. `colors` describe this mode.
 	//
 	// Example: light
-	Mode *WebStyleguideDataDtoMode `json:"mode,omitempty"`
-
-	// Page The page that was read, when you asked for one with `url`.
-	//
-	// Example: https://stripe.com/pricing
-	Page   *string              `json:"page,omitempty"`
-	Radius *StyleguideRadiusDto `json:"radius,omitempty"`
+	Mode   *WebStyleguideDataDtoMode `json:"mode,omitempty"`
+	Radius *StyleguideRadiusDto      `json:"radius,omitempty"`
 
 	// ResolvedAt Example: 2026-08-22T10:14:03.000Z
 	ResolvedAt *string `json:"resolvedAt"`
@@ -5304,31 +5136,22 @@ type CrawlBatchStatusParams struct {
 type BrandGetParams struct {
 	// Domain Domain to resolve. A URL works too.
 	Domain string `form:"domain" json:"domain"`
+
+	// Include Extra parts to add to the record. `styleguide` reads the site's design system (colours by role, type scale, radius, buttons, components) from a real render, and costs more than the brand alone.
+	Include *[]BrandGetParamsInclude `form:"include,omitempty" json:"include,omitempty"`
+
+	// MaxAge For `include=styleguide`: accept a stored design system no older than this many milliseconds. 0 reads the site fresh. Defaults to 30 days.
+	MaxAge *float32 `form:"maxAge,omitempty" json:"maxAge,omitempty"`
 }
+
+// BrandGetParamsInclude defines parameters for BrandGet.
+type BrandGetParamsInclude string
 
 // BrandBatchParams defines parameters for BrandBatch.
 type BrandBatchParams struct {
 	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
-
-// BrandLogoParams defines parameters for BrandLogo.
-type BrandLogoParams struct {
-	// Domain Domain to fetch the logo for. A URL works too.
-	Domain string `form:"domain" json:"domain"`
-
-	// Theme The background you are drawing on. `auto` prefers a single-colour mark.
-	Theme *BrandLogoParamsTheme `form:"theme,omitempty" json:"theme,omitempty"`
-
-	// Type The square mark, or the full wordmark.
-	Type *BrandLogoParamsType `form:"type,omitempty" json:"type,omitempty"`
-}
-
-// BrandLogoParamsTheme defines parameters for BrandLogo.
-type BrandLogoParamsTheme string
-
-// BrandLogoParamsType defines parameters for BrandLogo.
-type BrandLogoParamsType string
 
 // BrandSearchParams defines parameters for BrandSearch.
 type BrandSearchParams struct {
@@ -5385,18 +5208,6 @@ type ResultFeedbackRateResultParams struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
-// ScrapeHTMLParams defines parameters for ScrapeHTML.
-type ScrapeHTMLParams struct {
-	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
-	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
-}
-
-// MediaImagesParams defines parameters for MediaImages.
-type MediaImagesParams struct {
-	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
-	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
-}
-
 // JobsIndexChangesParams defines parameters for JobsIndexChanges.
 type JobsIndexChangesParams struct {
 	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
@@ -5422,12 +5233,6 @@ type InvestorsPortfolioParams struct {
 
 	// Cursor The nextCursor from the previous page.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-}
-
-// ScrapeLinksParams defines parameters for ScrapeLinks.
-type ScrapeLinksParams struct {
-	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
-	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // LogoServeParams defines parameters for LogoServe.
@@ -5458,20 +5263,8 @@ type CrawlMapUrlsParams struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
-// ScrapeMarkdownParams defines parameters for ScrapeMarkdown.
-type ScrapeMarkdownParams struct {
-	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
-	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
-}
-
 // NewsRunParams defines parameters for NewsRun.
 type NewsRunParams struct {
-	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
-	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
-}
-
-// ScrapeRawHTMLParams defines parameters for ScrapeRawHTML.
-type ScrapeRawHTMLParams struct {
 	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
@@ -5492,24 +5285,6 @@ type MediaScreenshotParams struct {
 type SearchRunParams struct {
 	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
-}
-
-// ScrapeStructuredParams defines parameters for ScrapeStructured.
-type ScrapeStructuredParams struct {
-	// IdempotencyKey Any unique string up to 255 visible characters. Send the same key when you retry a request: for 12 hours a repeat returns the first answer again, with an Idempotent-Replayed: true header, without doing the work or charging a second time. A repeat that arrives while the first is still running gets 409 IDEMPOTENCY_IN_PROGRESS; the same key with a different body gets 409 IDEMPOTENCY_KEY_REUSED.
-	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
-}
-
-// StyleguideGetParams defines parameters for StyleguideGet.
-type StyleguideGetParams struct {
-	// Domain Domain to read the design system from, using its homepage. Send this or `url`.
-	Domain *string `form:"domain,omitempty" json:"domain,omitempty"`
-
-	// URL One page to read instead of the homepage, for a section styled differently from the rest of the site. Send this or `domain`.
-	URL *string `form:"url,omitempty" json:"url,omitempty"`
-
-	// MaxAge Accept a stored result no older than this many milliseconds. 0 reads the page fresh. Defaults to 30 days for a domain and 7 days for a page.
-	MaxAge *float32 `form:"maxAge,omitempty" json:"maxAge,omitempty"`
 }
 
 // CrawlStartBatchJSONRequestBody defines body for CrawlStartBatch for application/json ContentType.
@@ -5533,12 +5308,6 @@ type ExtractRunJSONRequestBody = ExtractRequestDto
 // ResultFeedbackRateResultJSONRequestBody defines body for ResultFeedbackRateResult for application/json ContentType.
 type ResultFeedbackRateResultJSONRequestBody = ResultFeedbackDto
 
-// ScrapeHTMLJSONRequestBody defines body for ScrapeHTML for application/json ContentType.
-type ScrapeHTMLJSONRequestBody = ScrapeFormatRequestDto
-
-// MediaImagesJSONRequestBody defines body for MediaImages for application/json ContentType.
-type MediaImagesJSONRequestBody = ImagesRequestDto
-
 // JobsIndexChangesJSONRequestBody defines body for JobsIndexChanges for application/json ContentType.
 type JobsIndexChangesJSONRequestBody = JobsIndexChangesRequestDto
 
@@ -5548,20 +5317,11 @@ type JobsIndexSearchJSONRequestBody = JobsIndexSearchRequestDto
 // InvestorsSearchJSONRequestBody defines body for InvestorsSearch for application/json ContentType.
 type InvestorsSearchJSONRequestBody = InvestorSearchRequestDto
 
-// ScrapeLinksJSONRequestBody defines body for ScrapeLinks for application/json ContentType.
-type ScrapeLinksJSONRequestBody = ScrapeFormatRequestDto
-
 // CrawlMapUrlsJSONRequestBody defines body for CrawlMapUrls for application/json ContentType.
 type CrawlMapUrlsJSONRequestBody = MapRequestDto
 
-// ScrapeMarkdownJSONRequestBody defines body for ScrapeMarkdown for application/json ContentType.
-type ScrapeMarkdownJSONRequestBody = ScrapeFormatRequestDto
-
 // NewsRunJSONRequestBody defines body for NewsRun for application/json ContentType.
 type NewsRunJSONRequestBody = NewsRequestDto
-
-// ScrapeRawHTMLJSONRequestBody defines body for ScrapeRawHTML for application/json ContentType.
-type ScrapeRawHTMLJSONRequestBody = ScrapeFormatRequestDto
 
 // ScrapeJSONRequestBody defines body for Scrape for application/json ContentType.
 type ScrapeJSONRequestBody = ScrapeRequestDto
@@ -5571,6 +5331,3 @@ type MediaScreenshotJSONRequestBody = ScreenshotRequestDto
 
 // SearchRunJSONRequestBody defines body for SearchRun for application/json ContentType.
 type SearchRunJSONRequestBody = SearchRequestDto
-
-// ScrapeStructuredJSONRequestBody defines body for ScrapeStructured for application/json ContentType.
-type ScrapeStructuredJSONRequestBody = ScrapeFormatRequestDto
