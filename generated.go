@@ -1927,7 +1927,9 @@ type CallAcceptedDtoStatus string
 // CallJobErrorDto defines model for CallJobErrorDto.
 type CallJobErrorDto struct {
 	// Code Example: SERVICE_UNAVAILABLE
-	Code    string                  `json:"code"`
+	Code string `json:"code"`
+
+	// Details Example: {"url":"https://example.com"}
 	Details *map[string]interface{} `json:"details,omitempty"`
 
 	// Message Example: The origin served an anti-bot challenge rather than the page; retryable.
@@ -1950,11 +1952,15 @@ type CallJobStateDto struct {
 	Meta WebResponseMeta `json:"meta"`
 
 	// Result When completed: exactly the body the call returns when it answers in time.
+	//
+	// Example: {"data":{"markdown":"# Example Domain","url":"https://example.com"}}
 	Result *map[string]interface{} `json:"result,omitempty"`
-	Status CallJobStateDtoStatus   `json:"status"`
+
+	// Status Example: completed
+	Status CallJobStateDtoStatus `json:"status"`
 }
 
-// CallJobStateDtoStatus defines model for CallJobStateDto.Status.
+// CallJobStateDtoStatus Example: completed
 type CallJobStateDtoStatus string
 
 // CompanyCandidateDto defines model for CompanyCandidateDto.
@@ -1991,7 +1997,9 @@ type CompanyDto struct {
 
 	// BusinessModel Example: b2b
 	BusinessModel *string `json:"businessModel"`
-	Description   *string `json:"description"`
+
+	// Description Example: Stripe builds payments infrastructure for businesses of every size, from online checkout to billing and fraud prevention.
+	Description *string `json:"description"`
 
 	// Domain The main domain.
 	//
@@ -2041,10 +2049,14 @@ type CompanyDto struct {
 	Socials         []BrandSocialDto `json:"socials"`
 
 	// Sources Where each field came from and when it was last seen there, keyed by field name.
+	//
+	// Example: {"description":{"seenAt":"2026-11-20T14:02:00.000Z","source":"public_profile"},"name":{"seenAt":"2026-11-28T09:41:00.000Z","source":"company_website"}}
 	Sources       map[string]CompanyFieldSourceDto `json:"sources"`
 	StockExchange *string                          `json:"stockExchange"`
 	StockTicker   *string                          `json:"stockTicker"`
-	Tagline       *string                          `json:"tagline"`
+
+	// Tagline Example: Financial infrastructure to grow your revenue
+	Tagline *string `json:"tagline"`
 
 	// UpdatedAt When this record last changed.
 	//
@@ -2133,6 +2145,8 @@ type CompanyResponseDto struct {
 // CompanySearchDataDto defines model for CompanySearchDataDto.
 type CompanySearchDataDto struct {
 	// NextCursor Pass this as cursor for the next page. Null on the last page.
+	//
+	// Example: eyJvZmZzZXQiOjI1fQ
 	NextCursor *string      `json:"nextCursor"`
 	Results    []CompanyDto `json:"results"`
 
@@ -2433,12 +2447,16 @@ type CrawlStatusPageDtoStatus string
 // ExtractItemResultDto defines model for ExtractItemResultDto.
 type ExtractItemResultDto struct {
 	// Data The extracted data, shaped by your schema and/or prompt. Null when nothing matched.
+	//
+	// Example: {"currency":"USD","inStock":true,"name":"Widget Pro","price":49}
 	Data *map[string]interface{} `json:"data"`
 
 	// Error Set when this page could not be extracted; null on success.
 	Error *string `json:"error"`
 
 	// Fields Per-field confidence and source passage, keyed by field name. Present only when `showConfidence` is set.
+	//
+	// Example: {"price":{"confidence":0.92,"evidence":"Priced at $49.00 with free shipping."}}
 	Fields *map[string]FieldProvenanceDto `json:"fields,omitempty"`
 
 	// URL The page this result came from.
@@ -2506,6 +2524,8 @@ type ExtractResultDto struct {
 	Results []ExtractItemResultDto `json:"results"`
 
 	// Sources The concrete URLs actually extracted, after wildcard and web-search expansion. Present only when `showSources` is set.
+	//
+	// Example: ["https://example.com/products/widget"]
 	Sources *[]string `json:"sources,omitempty"`
 }
 
@@ -2582,8 +2602,10 @@ type InvestorDto struct {
 	// Aliases Other names they go by.
 	//
 	// Example: ["Sequoia"]
-	Aliases     []string `json:"aliases"`
-	Description *string  `json:"description"`
+	Aliases []string `json:"aliases"`
+
+	// Description Example: Early-stage venture firm backing software and fintech founders in Europe and North America.
+	Description *string `json:"description"`
 
 	// Domain Example: sequoiacap.com
 	Domain *string `json:"domain"`
@@ -2631,6 +2653,8 @@ type InvestorPortfolioDataDto struct {
 	Companies []InvestmentDto `json:"companies"`
 
 	// NextCursor Pass this as cursor for the next page. Null on the last page.
+	//
+	// Example: eyJvZmZzZXQiOjI1fQ
 	NextCursor *string `json:"nextCursor"`
 
 	// Total Companies in the whole portfolio.
@@ -2681,6 +2705,8 @@ type InvestorResponseDto struct {
 // InvestorSearchDataDto defines model for InvestorSearchDataDto.
 type InvestorSearchDataDto struct {
 	// NextCursor Pass this as cursor for the next page. Null on the last page.
+	//
+	// Example: eyJvZmZzZXQiOjI1fQ
 	NextCursor *string       `json:"nextCursor"`
 	Results    []InvestorDto `json:"results"`
 
@@ -2768,20 +2794,35 @@ type InvestorSearchResponseDto struct {
 
 // JobsIndexChangePostingDto defines model for JobsIndexChangePostingDto.
 type JobsIndexChangePostingDto struct {
-	Board       string  `json:"board"`
-	ClosedAt    *string `json:"closedAt"`
-	Department  *string `json:"department"`
+	// Board Example: greenhouse
+	Board    string  `json:"board"`
+	ClosedAt *string `json:"closedAt"`
+
+	// Department Example: Engineering
+	Department *string `json:"department"`
+
+	// Description Example: You will design and run the data pipelines behind our analytics product, working in Python and PostgreSQL.
 	Description *string `json:"description,omitempty"`
-	FirstSeenAt string  `json:"firstSeenAt"`
-	Location    *string `json:"location"`
-	PostedAt    *string `json:"postedAt"`
+
+	// FirstSeenAt Example: 2026-12-02T06:00:00.000Z
+	FirstSeenAt string `json:"firstSeenAt"`
+
+	// Location Example: Berlin, Germany
+	Location *string `json:"location"`
+
+	// PostedAt Example: 2026-12-02T00:00:00.000Z
+	PostedAt *string `json:"postedAt"`
 
 	// Seniority intern, junior, mid, senior, lead, manager, director, vp or c-level, from the title.
 	//
 	// Example: senior
-	Seniority string  `json:"seniority"`
-	Title     string  `json:"title"`
-	URL       *string `json:"url"`
+	Seniority string `json:"seniority"`
+
+	// Title Example: Senior Data Engineer
+	Title string `json:"title"`
+
+	// URL Example: https://boards.greenhouse.io/acme/jobs/4012345
+	URL *string `json:"url"`
 }
 
 // JobsIndexChangesRequestDto defines model for JobsIndexChangesRequestDto.
@@ -2812,10 +2853,15 @@ type JobsIndexChangesResponseDto struct {
 
 // JobsIndexCompanyChangesDto defines model for JobsIndexCompanyChangesDto.
 type JobsIndexCompanyChangesDto struct {
+	// ByDepartment Example: {"Engineering":{"closed":1,"open":18,"opened":4},"Sales":{"closed":2,"open":9,"opened":2}}
 	ByDepartment map[string]JobsIndexCountsDto `json:"byDepartment"`
 
 	// ByLocation The top locations by open jobs.
-	ByLocation  map[string]JobsIndexCountsDto `json:"byLocation"`
+	//
+	// Example: {"Berlin, Germany":{"closed":1,"open":14,"opened":3},"Remote":{"closed":1,"open":8,"opened":2}}
+	ByLocation map[string]JobsIndexCountsDto `json:"byLocation"`
+
+	// BySeniority Example: {"mid":{"closed":2,"open":15,"opened":3},"senior":{"closed":1,"open":12,"opened":3}}
 	BySeniority map[string]JobsIndexCountsDto `json:"bySeniority"`
 
 	// Closed Newest first, up to 200.
@@ -2828,14 +2874,20 @@ type JobsIndexCompanyChangesDto struct {
 	Domain string `json:"domain"`
 
 	// LastReadAt When we last read the company.
+	//
+	// Example: 2026-12-20T04:00:00.000Z
 	LastReadAt *string `json:"lastReadAt"`
 
 	// Opened Newest first, up to 200.
 	Opened []JobsIndexChangePostingDto `json:"opened"`
-	Since  string                      `json:"since"`
-	Totals JobsIndexCountsDto          `json:"totals"`
+
+	// Since Example: 2026-12-01T00:00:00.000Z
+	Since  string             `json:"since"`
+	Totals JobsIndexCountsDto `json:"totals"`
 
 	// Truncated True when the company had more postings than one call reports.
+	//
+	// Example: false
 	Truncated bool `json:"truncated"`
 }
 
@@ -2860,6 +2912,8 @@ type JobsIndexCountsDto struct {
 // JobsIndexJobDto defines model for JobsIndexJobDto.
 type JobsIndexJobDto struct {
 	// ApplyURL Direct apply link, when different.
+	//
+	// Example: https://boards.greenhouse.io/acme/jobs/4012345#app
 	ApplyURL *string `json:"applyUrl"`
 
 	// Board The hiring platform the job is posted on.
@@ -2879,6 +2933,8 @@ type JobsIndexJobDto struct {
 	Department *string `json:"department"`
 
 	// Description Present when includeDescriptions is true.
+	//
+	// Example: You will design and run the data pipelines behind our analytics product, working in Python and PostgreSQL.
 	Description *string `json:"description,omitempty"`
 
 	// Domain The company's website.
@@ -2933,9 +2989,13 @@ type JobsIndexJobDto struct {
 	Title string `json:"title"`
 
 	// URL Link to the employer's posting.
+	//
+	// Example: https://boards.greenhouse.io/acme/jobs/4012345
 	URL *string `json:"url"`
 
 	// VisaSponsorship True when the posting says it sponsors work visas, false when it says it does not. Null when it does not say.
+	//
+	// Example: true
 	VisaSponsorship *bool `json:"visaSponsorship"`
 
 	// WorkArrangement onsite, hybrid or remote, when the posting says. Null when it does not.
@@ -3201,9 +3261,13 @@ type MapURLEntryDto struct {
 // MergedEntityDto defines model for MergedEntityDto.
 type MergedEntityDto struct {
 	// Data The unioned data for one entity, filled across every contributing page.
+	//
+	// Example: {"currency":"USD","name":"Widget Pro","price":49,"rating":4.6}
 	Data map[string]interface{} `json:"data"`
 
 	// Sources Every source URL that contributed to this entity.
+	//
+	// Example: ["https://example.com/products/widget","https://example.com/compare/widgets"]
 	Sources []string `json:"sources"`
 }
 
@@ -3217,25 +3281,46 @@ type MonitorCheckListDto struct {
 
 // MonitorCheckSummaryDto defines model for MonitorCheckSummaryDto.
 type MonitorCheckSummaryDto struct {
-	Changed     float32 `json:"changed"`
+	// Changed Example: 2
+	Changed float32 `json:"changed"`
+
+	// CreditsUsed Example: 12
 	CreditsUsed float32 `json:"creditsUsed"`
 
 	// Error Pages we could not read this time. Never counted as a change.
-	Error      float32                      `json:"error"`
-	FinishedAt *string                      `json:"finishedAt"`
-	ID         string                       `json:"id"`
-	New        float32                      `json:"new"`
-	Removed    float32                      `json:"removed"`
-	Same       float32                      `json:"same"`
-	StartedAt  string                       `json:"startedAt"`
-	Status     MonitorCheckSummaryDtoStatus `json:"status"`
+	//
+	// Example: 0
+	Error float32 `json:"error"`
+
+	// FinishedAt Example: 2026-12-20T06:00:41.000Z
+	FinishedAt *string `json:"finishedAt"`
+
+	// ID Example: 019f3c1a-2b4d-7e8f-9a1b-3c5d7e9f1a2b
+	ID string `json:"id"`
+
+	// New Example: 1
+	New float32 `json:"new"`
+
+	// Removed Example: 0
+	Removed float32 `json:"removed"`
+
+	// Same Example: 9
+	Same float32 `json:"same"`
+
+	// StartedAt Example: 2026-12-20T06:00:00.000Z
+	StartedAt string `json:"startedAt"`
+
+	// Status Example: completed
+	Status MonitorCheckSummaryDtoStatus `json:"status"`
 
 	// TotalPages Pages this check reads.
+	//
+	// Example: 12
 	TotalPages float32                       `json:"totalPages"`
 	Trigger    MonitorCheckSummaryDtoTrigger `json:"trigger"`
 }
 
-// MonitorCheckSummaryDtoStatus defines model for MonitorCheckSummaryDto.Status.
+// MonitorCheckSummaryDtoStatus Example: completed
 type MonitorCheckSummaryDtoStatus string
 
 // MonitorCheckSummaryDtoTrigger defines model for MonitorCheckSummaryDto.Trigger.
@@ -3251,19 +3336,26 @@ type MonitorCheckSummaryEnvelopeDto struct {
 
 // MonitorFieldChangeDto defines model for MonitorFieldChangeDto.
 type MonitorFieldChangeDto struct {
+	// Current Example: 49.00
 	Current *string `json:"current"`
 
 	// Field Example: Product.offers.price
-	Field    string  `json:"field"`
+	Field string `json:"field"`
+
+	// Previous Example: 39.00
 	Previous *string `json:"previous"`
 }
 
 // MonitorJudgeDto defines model for MonitorJudgeDto.
 type MonitorJudgeDto struct {
 	// Match Whether the change matched the target's goal.
+	//
+	// Example: true
 	Match bool `json:"match"`
 
 	// Reason One sentence on what in the change decided it.
+	//
+	// Example: The Pro plan went up from $39 to $49 a month.
 	Reason string `json:"reason"`
 }
 
@@ -3312,6 +3404,8 @@ type MonitorPagesTargetResponseDto struct {
 	Goal *string `json:"goal,omitempty"`
 
 	// ID Stable id of this target within the monitor.
+	//
+	// Example: 019f3b77-0c2e-7a41-8d5f-6e2a9b1c4d71
 	ID string `json:"id"`
 
 	// Ignore Lines to leave out before comparing. Plain text matches anywhere in a line, ignoring case; wrap a pattern in slashes for a regular expression.
@@ -3430,6 +3524,8 @@ type MonitorSearchTargetResponseDto struct {
 	Goal *string `json:"goal,omitempty"`
 
 	// ID Stable id of this target within the monitor.
+	//
+	// Example: 019f3b77-0c2e-7a41-8d5f-6e2a9b1c4d73
 	ID string `json:"id"`
 
 	// IncludeDomains Only return results from these domains.
@@ -3510,6 +3606,8 @@ type MonitorSiteTargetResponseDto struct {
 	Goal *string `json:"goal,omitempty"`
 
 	// ID Stable id of this target within the monitor.
+	//
+	// Example: 019f3b77-0c2e-7a41-8d5f-6e2a9b1c4d72
 	ID string `json:"id"`
 
 	// IncludePaths Only count pages whose path matches one of these patterns.
@@ -3564,7 +3662,9 @@ type MonitorWebhookDtoEvents string
 // MonitorWebhookResponseDto defines model for MonitorWebhookResponseDto.
 type MonitorWebhookResponseDto struct {
 	Events []MonitorWebhookResponseDtoEvents `json:"events"`
-	URL    string                            `json:"url"`
+
+	// URL Example: https://example.com/hooks/hydrafetch
+	URL string `json:"url"`
 }
 
 // MonitorWebhookResponseDtoEvents defines model for MonitorWebhookResponseDto.Events.
@@ -3683,9 +3783,12 @@ type NewsResultItemDto struct {
 
 // ResultFeedbackDataDto defines model for ResultFeedbackDataDto.
 type ResultFeedbackDataDto struct {
-	ID        string                      `json:"id"`
-	Rating    ResultFeedbackDataDtoRating `json:"rating"`
-	RequestID string                      `json:"requestId"`
+	// ID Example: 019f3c2e-5a7b-7d1c-8e3f-2a4b6c8d0e1f
+	ID     string                      `json:"id"`
+	Rating ResultFeedbackDataDtoRating `json:"rating"`
+
+	// RequestID Example: 019f3c2d-8b1a-7c3e-9f20-4d6b8a1e2c53
+	RequestID string `json:"requestId"`
 }
 
 // ResultFeedbackDataDtoRating defines model for ResultFeedbackDataDto.Rating.
@@ -3811,15 +3914,23 @@ type ScrapeFormatRequestDtoMethod string
 // ScrapeOptionsDto defines model for ScrapeOptionsDto.
 type ScrapeOptionsDto struct {
 	// BlockAds Remove ads and tracking elements. Default true.
+	//
+	// Example: true
 	BlockAds *bool `json:"blockAds,omitempty"`
 
 	// DismissCookies Remove cookie and consent banners. Default true. Set false to keep them; a banner the site adds with scripts after load is kept only when the page is rendered.
+	//
+	// Example: true
 	DismissCookies *bool `json:"dismissCookies,omitempty"`
 
 	// DismissPopups Close newsletter and promotion popups when the page is rendered. Default true. Set false to keep them.
+	//
+	// Example: true
 	DismissPopups *bool `json:"dismissPopups,omitempty"`
 
 	// ExcludeTags CSS selectors to strip before extraction.
+	//
+	// Example: ["nav","footer"]
 	ExcludeTags *[]string `json:"excludeTags,omitempty"`
 
 	// Formats What to return per page. Omit for Markdown only.
@@ -3828,39 +3939,61 @@ type ScrapeOptionsDto struct {
 	Formats *[]ScrapeOptionsDtoFormats `json:"formats,omitempty"`
 
 	// Headers Extra request headers to send when fetching each page.
+	//
+	// Example: {"Accept-Language":"en-US"}
 	Headers *map[string]string `json:"headers,omitempty"`
 
 	// IncludeLinks Keep inline links in the markdown. By default links are kept wherever the page text carries them. Set true to keep them on every page, or false for the densest prose.
+	//
+	// Example: true
 	IncludeLinks *bool `json:"includeLinks,omitempty"`
 
 	// IncludeTags CSS selectors to keep.
+	//
+	// Example: ["article",".pricing"]
 	IncludeTags *[]string `json:"includeTags,omitempty"`
 
 	// Location Fetch the page as if from this country and with these preferred languages, for sites that change prices or content by region.
 	Location *LocationDto `json:"location,omitempty"`
 
 	// MaxAge Serve a page from cache if younger than this many milliseconds.
+	//
+	// Example: 172800000
 	MaxAge *int `json:"maxAge,omitempty"`
 
 	// Mobile Render the page as a phone would see it: a phone-sized screen, touch and a mobile browser identity. Use it for sites that serve different content to phones.
+	//
+	// Example: false
 	Mobile *bool `json:"mobile,omitempty"`
 
 	// OnlyMainContent Return only the main content, dropping boilerplate. Default true.
+	//
+	// Example: true
 	OnlyMainContent *bool `json:"onlyMainContent,omitempty"`
 
 	// PreferStructure Preserve document structure over prose density. Default off.
+	//
+	// Example: false
 	PreferStructure *bool `json:"preferStructure,omitempty"`
 
 	// RemoveBase64Images Strip inline base64 images. Default true.
+	//
+	// Example: true
 	RemoveBase64Images *bool `json:"removeBase64Images,omitempty"`
 
 	// Render Always read the page in a browser, as a visitor sees it once its scripts have run. Default false: the page is read in a browser only when its HTML is not enough. Combine with dismissCookies and dismissPopups set to false to keep what scripts add after load.
+	//
+	// Example: false
 	Render *bool `json:"render,omitempty"`
 
 	// Timeout Per-page time budget, in milliseconds.
+	//
+	// Example: 30000
 	Timeout *int `json:"timeout,omitempty"`
 
 	// WaitFor Extra milliseconds to let the page settle before capture.
+	//
+	// Example: 0
 	WaitFor *int `json:"waitFor,omitempty"`
 
 	// WaitForSelector A CSS selector to wait for before capture. The page is rendered in a browser and read once an element matching it exists, or when the time budget runs out, in which case the result says the element never appeared.
@@ -3982,6 +4115,8 @@ type ScrapeStatusResponseDto struct {
 	Data *WebScrapeDataDto `json:"data,omitempty"`
 
 	// Error Present when the job failed.
+	//
+	// Example: The page did not answer within the time budget.
 	Error *string `json:"error,omitempty"`
 
 	// Meta Every successful response carries this next to its data.
@@ -4331,6 +4466,8 @@ type StyleguideDecorationDtoKind string
 // StyleguideFontDto defines model for StyleguideFontDto.
 type StyleguideFontDto struct {
 	// Fallbacks The rest of the declared stack, for rendering before the webfont arrives.
+	//
+	// Example: ["system-ui","sans-serif"]
 	Fallbacks *[]string `json:"fallbacks,omitempty"`
 
 	// Family Example: sohne-var
@@ -4502,6 +4639,8 @@ type StyleguideTabsDto struct {
 // StyleguideWebfontDto defines model for StyleguideWebfontDto.
 type StyleguideWebfontDto struct {
 	// Files Weight to file URL on the site's own servers, for a family that has no public source. The files are licensed to the site, so check the licence before linking to them. Empty for a Google family: use `stylesheet` instead.
+	//
+	// Example: {"400":"https://b.stripecdn.com/fonts/Sohne-Buch.woff2","600":"https://b.stripecdn.com/fonts/Sohne-Halbfett.woff2"}
 	Files map[string]string `json:"files"`
 
 	// Stylesheet For a family published on Google Fonts, its Google stylesheet, even when the site hosts its own copy.
@@ -4522,6 +4661,8 @@ type WebBrandDataDto struct {
 	Address *BrandAddressDto `json:"address,omitempty"`
 
 	// Aliases Only when this brand is known by more than its canonical domain.
+	//
+	// Example: ["stripe.dev"]
 	Aliases *[]string       `json:"aliases,omitempty"`
 	Assets  []BrandAssetDto `json:"assets"`
 	Colors  []BrandColorDto `json:"colors"`
@@ -4573,6 +4714,8 @@ type WebBrandDataDto struct {
 	Socials    []BrandSocialDto `json:"socials"`
 
 	// Sources Per-field provenance, keyed by field name. Lets you tell "their markup says this" from "a model guessed this".
+	//
+	// Example: {"colors":{"confidence":0.9,"source":"harvested"},"name":{"confidence":1,"source":"declared"}}
 	Sources map[string]BrandFieldProvenanceDto `json:"sources"`
 
 	// Tagline Example: Financial infrastructure to grow your revenue.
@@ -4671,9 +4814,13 @@ type WebImagesDataDto struct {
 // WebLinksDto defines model for WebLinksDto.
 type WebLinksDto struct {
 	// External Links pointing to other sites.
+	//
+	// Example: ["https://www.iana.org/help/example-domains"]
 	External []string `json:"external"`
 
 	// Internal Links pointing to the same site.
+	//
+	// Example: ["https://example.com/about","https://example.com/blog"]
 	Internal []string `json:"internal"`
 }
 
@@ -4724,15 +4871,24 @@ type WebScrapeDataDto struct {
 	FinalURL string `json:"finalUrl"`
 
 	// HTML Cleaned main-content HTML. Returned when `html` is requested.
+	//
+	// Example: <h1>Example Domain</h1>
+	// <p>This domain is for use in documentation examples without needing permission.</p>
 	HTML *string `json:"html,omitempty"`
 
 	// JSON Schema-shaped JSON. Returned when `json` is requested (LLM-backed).
+	//
+	// Example: {"purpose":"documentation examples","title":"Example Domain"}
 	JSON *map[string]interface{} `json:"json,omitempty"`
 
 	// Links Returned when `links` is requested.
 	Links *WebLinksDto `json:"links,omitempty"`
 
 	// Markdown Clean Markdown of the main content. Returned when `markdown` is requested.
+	//
+	// Example: # Example Domain
+	//
+	// This domain is for use in documentation examples without needing permission.
 	Markdown *string              `json:"markdown,omitempty"`
 	Metadata WebScrapeMetadataDto `json:"metadata"`
 
@@ -4740,6 +4896,8 @@ type WebScrapeDataDto struct {
 	Quality *WebQualityDto `json:"quality,omitempty"`
 
 	// RawHTML The unmodified page HTML. Returned when `rawHtml` is requested.
+	//
+	// Example: <!doctype html><html><head><title>Example Domain</title></head><body><h1>Example Domain</h1><p>This domain is for use in documentation examples without needing permission.</p></body></html>
 	RawHTML *string `json:"rawHtml,omitempty"`
 
 	// Redirected Whether the origin redirected: true when `finalUrl` differs from the URL you requested. Explicit so a page with no redirect is distinguishable from one whose redirect was not tracked.
@@ -4756,6 +4914,8 @@ type WebScrapeDataDto struct {
 	Structured *WebStructuredDataDto `json:"structured,omitempty"`
 
 	// Summary A concise factual summary. Returned when `summary` is requested (LLM-backed).
+	//
+	// Example: Example Domain is a placeholder site kept for use in documentation examples.
 	Summary *string `json:"summary,omitempty"`
 
 	// URL The URL you requested.
@@ -4765,6 +4925,8 @@ type WebScrapeDataDto struct {
 	Usage *WebUsageDto `json:"usage,omitempty"`
 
 	// Warning Set when the page was returned with a caveat (e.g. partial content).
+	//
+	// Example: The page returned little usable content; the result was not cached and can be retried.
 	Warning *string `json:"warning,omitempty"`
 }
 
@@ -4882,24 +5044,34 @@ type WebScreenshotDataDtoScreenshotType string
 // WebStructuredDataDto defines model for WebStructuredDataDto.
 type WebStructuredDataDto struct {
 	// AppState Names of embedded framework app-state blocks detected on the page.
+	//
+	// Example: ["__NEXT_DATA__"]
 	AppState []string `json:"appState"`
 
 	// Entities The page's own structured data, normalised into one deduplicated list of typed entities.
 	Entities []WebStructuredEntityDto `json:"entities"`
 
 	// JSONLd Raw JSON-LD blocks, as found on the page.
+	//
+	// Example: [{"@context":"https://schema.org","@type":"Product","name":"Widget Pro"}]
 	JSONLd []map[string]interface{} `json:"jsonLd"`
 
 	// Microdata Raw microdata items.
+	//
+	// Example: [{"properties":{"name":["Widget Pro"]},"type":["https://schema.org/Product"]}]
 	Microdata []map[string]interface{} `json:"microdata"`
 
 	// Opengraph Raw OpenGraph/Twitter-card tags.
+	//
+	// Example: [{"og:title":"Widget Pro","og:type":"product"}]
 	Opengraph []map[string]interface{} `json:"opengraph"`
 }
 
 // WebStructuredEntityDto defines model for WebStructuredEntityDto.
 type WebStructuredEntityDto struct {
 	// Properties The entity's properties, as published.
+	//
+	// Example: {"name":"Widget Pro","offers":{"price":"49.00","priceCurrency":"USD"}}
 	Properties map[string]interface{} `json:"properties"`
 
 	// Source Which structured-data syntax the entity came from.
@@ -4978,9 +5150,13 @@ type WebStyleguideDataDto struct {
 	Shadcn *string `json:"shadcn,omitempty"`
 
 	// Shadows Keyed by size, for example `sm`, `md`, `lg`.
+	//
+	// Example: {"md":"0 4px 12px rgba(0, 0, 0, 0.08)","sm":"0 1px 2px rgba(0, 0, 0, 0.06)"}
 	Shadows *map[string]string `json:"shadows,omitempty"`
 
 	// Spacing Keyed by step, for example `xs` through `xl`.
+	//
+	// Example: {"lg":"24px","md":"16px","sm":"8px","xl":"32px","xs":"4px"}
 	Spacing *map[string]string `json:"spacing,omitempty"`
 
 	// Tailwind The same tokens as a Tailwind CSS v4 stylesheet. Paste it as your main CSS file and classes such as `bg-accent`, `font-heading`, `text-h1`, `rounded-button` and `shadow-md` use the site's design.
@@ -4996,6 +5172,8 @@ type WebStyleguideDataDto struct {
 	Typography []StyleguideFontDto `json:"typography"`
 
 	// Webfonts Keyed by family name.
+	//
+	// Example: {"sohne-var":{"files":{"400":"https://b.stripecdn.com/fonts/Sohne-Buch.woff2"},"type":"custom"}}
 	Webfonts *map[string]StyleguideWebfontDto `json:"webfonts,omitempty"`
 }
 
@@ -5043,9 +5221,13 @@ type WebhookDeliveryDto struct {
 	Attempts int `json:"attempts"`
 
 	// CreatedAt When the delivery was first created (ISO 8601).
+	//
+	// Example: 2026-12-20T06:01:00.000Z
 	CreatedAt string `json:"createdAt"`
 
 	// DeliveredAt When the delivery succeeded (ISO 8601).
+	//
+	// Example: 2026-12-20T06:01:02.000Z
 	DeliveredAt *string `json:"deliveredAt"`
 
 	// Error Why the last attempt failed, if it did.
